@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lumbly-game.github.io/sitemap.xml
