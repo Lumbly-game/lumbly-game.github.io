@@ -30,7 +30,7 @@ button:hover{background:#1b3843}button:active{transform:translateY(4px)}
 #trk>div{will-change:transform;left:0}
 header{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:12px;padding:12px max(16px,calc(50% - 600px))}
 header button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;background:#0a1a22;box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k),inset 0 4px 0 #ffffff14,inset 0 -4px 0 #0006}
-header svg{width:28px;height:28px;fill:var(--ink)}
+body.front #home{visibility:hidden}header svg{width:28px;height:28px;fill:var(--ink)}
 #nm{flex:1;overflow:hidden;white-space:nowrap;font:12px/16px "Press Start 2P",monospace;color:var(--beam);text-align:center;text-transform:uppercase;text-shadow:2px 2px 0 var(--k)}
 #stage{position:relative;flex:1;min-height:248px;overflow:hidden;background:var(--sky)}
 #sc{position:absolute;left:0;top:0;display:block;image-rendering:pixelated;touch-action:pan-y}
@@ -79,7 +79,7 @@ header svg{width:28px;height:28px;fill:var(--ink)}
 #res{padding-top:16px}#res h3{font-size:34px;line-height:32px;color:var(--beam)}#res.bad h3{color:#ff8579}
 #when{text-align:center;color:var(--soft);margin-top:12px}
 #start p{margin:16px 0 12px;color:var(--beam);text-transform:uppercase;letter-spacing:.06em}
-#topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#topics{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #topics button{padding:4px 2px;font-size:21px;line-height:18px}#topics button:last-child{grid-column:span 2}
 /* Paper: results, logbook, rules */
 .paper,dialog{background:var(--paper);color:var(--pk);--line:#c99f66;--soft:var(--pks);--k:#1a0f14}
@@ -138,22 +138,22 @@ dialog .stats{grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:16px}
 #qz-find,#qz-done{display:flex;flex-direction:column;justify-content:flex-end}#qz-find p{margin:0 0 16px;text-align:center;color:var(--soft)}
 #qz-name{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:end;padding:4px}#qz-name button{min-height:60px;font-size:22px;padding:6px}
 #qz-low{min-height:204px}#qz-done h3{font-size:28px;line-height:26px;color:var(--beam);text-align:center}#qz-done h3.bad{color:#ff8579}#qz-done p{margin:4px 0 14px;text-align:center;line-height:20px;min-height:60px;text-wrap:balance}
-#bAtlas{width:100%;margin-top:18px;min-height:52px;font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px}#bAtlas span{font:20px/20px VT323,monospace;color:var(--soft)}
+#start .row{width:100%;min-height:56px;font-size:26px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px}#start .row span{font:20px/20px VT323,monospace;color:var(--soft);display:flex;align-items:center;gap:10px;text-align:right}#start .row b{white-space:nowrap;text-align:left}#bCat{margin-top:20px}#bCat svg{width:20px;height:20px;fill:var(--beam)}#bCat[aria-expanded=true] svg{transform:scaleY(-1)}#topics[hidden]{display:none}#start #then{margin:24px 0 12px}
 @media(max-width:559px){#al-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px}}@media(max-width:389px){#nm{font-size:9px}header{gap:10px;padding-inline:12px}}
 @media(max-width:699px){#nm.wrap{white-space:normal;font-size:10px;line-height:14px}#poster{padding-top:80px}#q{padding-top:66px}#q .long{font-size:24px}}
 @media(min-width:700px){#q{padding:20px 220px 0}#nm{text-align:left}}
 @media(min-width:760px){#al-decks{grid-template-columns:repeat(3,minmax(0,1fr))}#qz-name{grid-template-columns:repeat(4,1fr)}#topics{grid-template-columns:repeat(6,minmax(0,1fr))}dialog .stats{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>#bTop[hidden]{display:none}#site{text-align:center;margin:24px 0 0}#site a,dialog a{color:inherit;display:inline-block;padding:12px}dialog a{padding-left:0}</style>
+<style>#bTop[hidden]{display:none}#start #site{text-align:center;margin:20px 0 0;color:var(--soft);text-transform:none;letter-spacing:0}#site a,dialog a{color:inherit;display:inline-block;padding:12px}dialog a{padding-left:0}</style>
 </head><body><noscript><p style="padding:24px">Lumbly needs JavaScript to run.</p></noscript>
 <div id="app">
-<header><button id="home" aria-label="Home" title="Home"></button><span id="nm">LUMBLY</span><button id="bSnd" aria-label="Sound" title="Sound"></button><button id="bTop" hidden aria-label="Leaderboard" title="Leaderboard"></button><button id="bLog" aria-label="Logbook" title="Logbook"></button><button id="bHelp" aria-label="Rules" title="Rules"></button></header>
+<header><button id="home" aria-label="Back" title="Back"></button><span id="nm">LUMBLY</span><button id="bSnd" aria-label="Sound" title="Sound"></button><button id="bTop" hidden aria-label="Leaderboard" title="Leaderboard"></button><button id="bLog" aria-label="Logbook" title="Logbook"></button><button id="bHelp" aria-label="Rules" title="Rules"></button></header>
 <div id="stage"><canvas id="sc" role="img" aria-label="A pixel art lighthouse and its keeper on a foggy night"></canvas><div id="ov"></div>
-<div id="poster"><h1>LUMBLY</h1><h2>Guess the range, not the number</h2><p>7 questions · 100 oil · narrow wins</p></div>
+<div id="poster"><h1>LUMBLY</h1><h2>Guess the range, not the number</h2></div>
 <div id="q" hidden><small id="qc"></small><h2 id="qt"></h2></div></div>
 <main id="panel">
-<div id="start"><button class="main" id="bDay"></button><div id="when"></div><button id="bAtlas"><b>Atlas</b><span id="atN"></span></button><p>Practise a topic</p><div id="topics"></div><p id="site"><a href="privacy.html">Privacy and credits</a></p></div>
+<div id="start"><button class="main" id="bDay"></button><div id="when"></div><button class="row" id="bCat" aria-expanded="false" aria-controls="topics"><b>Categories</b><span>Pick a topic</span></button><div id="topics" hidden></div><p id="then"></p><button class="row" id="bAtlas"><b>Practise geography</b><span id="atN"></span></button><p id="site"><a href="privacy.html">Privacy and credits</a></p></div>
 <div id="turn" hidden>
 <div class="oil"><div id="fleet" role="img"></div><span>Oil</span><div class="tank"><i id="ti"></i><b id="tb"></b></div><span id="to"></span></div>
 <div id="cell"><div id="play"><div id="modes" role="group" aria-label="How to answer"><button id="mR">Range</button><button id="mX">Exact number</button></div><p id="hint">Drag the white ends around the answer</p><output id="rd"></output>
@@ -214,7 +214,7 @@ const fmt=(v,q)=>q.u===''?String(v):String(Math.abs(v)).replace(/\B(?=(\d{3})+$)
 const un=q=>q.u===''?'':q.u==='%'?'%':' '+q.u;
 const val=(v,q)=>q.u==='K'?'K '+v:fmt(v,q)+un(q);
 const topic=()=>S.n!=null?'Daily round '+S.n:CATS[S.k];
-const ICO={home:['.....##.....','....####....','...######...','..########..','.##########.','############','..########..','..########..','..###..###..','..###..###..','..###..###..'],
+const ICO={down:['............','............','............','##........##','###......###','.###....###.','..###..###..','...######...','....####....','.....##.....','............','............'],home:['.....##.....','....####....','...######...','..########..','.##########.','############','..########..','..########..','..###..###..','..###..###..','..###..###..'],
 snd:['.....#......','....##...#..','...###....#.','######..#.#.','######..#.#.','######..#.#.','######..#.#.','...###....#.','....##...#..','.....#......'],mute:['.....#......','....##......','...###......','######.#..#.','######..##..','######..##..','######.#..#.','...###......','....##......','.....#......'],
 book:['.####..####.','######.#####','#....#.....#','#.##.#.###.#','#....#.....#','#.##.#.###.#','#....#.....#','#.##.#.###.#','#....#.....#','############','.####..####.'],help:['...#####....','..##...##...','..##...##...','.......##...','......##....','.....##.....','.....##.....','............','.....##.....','.....##.....'],
 top:['.##########.','##.######.##','##.######.##','##.######.##','.##.####.##.','....####....','.....##.....','.....##.....','...######...','...######...'],yes:['............','..........##','.........##.','........##..','##.....##...','.##...##....','..##.##.....','...###......','....#.......'],no:['............','.##......##.','..##....##..','...##..##...','....####....','....####....','...##..##...','..##....##..','.##......##.']};
@@ -429,11 +429,11 @@ function show(){if(atlas?.on())return;const p=S&&!S.end,e=S?.end,at=S?(e?'end':'
  $('res').classList.toggle('bad',!r.h);$('rh').textContent=r.h&&r.x?`${r.g===q.a?'Exactly':'Close enough'}: +${r.b} oil, +${XPTS} pts`:r.h?`${r.w<=8?'Spot on':'Right'}: +${r.b||0} oil`:`Missed: it was ${val(q.a,q)}`;
    const off=r.x?Math.abs(r.g-q.a):q.a<a?a-q.a:q.a-b;$('rf').textContent=(r.h?'':`${r.x?'You were':'Your range was'} ${q.u===''||q.u==='years'?off+(off===1?' year':' years'):fmt(off,q)}${q.u===''||q.u==='years'?'':q.u==='K'?'':un(q)} off. `)+q.f;
    $('nx').textContent=S.i===N-1?'See result':'Next question'}}
- if(!S){let A={};try{A=JSON.parse(localStorage.getItem('strijklicht-atlas')||'{}').p||{}}catch{}const al=Object.values(A).filter(v=>v?.[0]>0),du=al.filter(v=>v[1]<=now()).length;$('atN').textContent=du?`${du} to review`:al.length?`${al.length} lit`:'Learn maps and flags';const n=now(),d=db.days[n],cu=db.cur;$('bDay').textContent=cu&&cu.n===n?`Continue daily round: question ${cu.res.length+1} of ${N}`:d?`Today's result: ${d.res.filter(r=>r.h).length} of ${N} right`:`Play the daily round`;$('when').textContent=d?`Next daily round in ${wait()}`:'Seven mixed questions, one try a day'}
- if(e)ending();draw();
+ if(!S){let A={};try{A=JSON.parse(localStorage.getItem('strijklicht-atlas')||'{}').p||{}}catch{}const al=Object.values(A).filter(v=>v?.[0]>0),du=al.filter(v=>v[1]<=now()).length;$('atN').textContent=du?`${du} to review`:al.length?`${al.length} lit`:'Maps, flags';const n=now(),d=db.days[n],cu=db.cur;$('bDay').textContent=cu&&cu.n===n?`Continue daily round: question ${cu.res.length+1} of ${N}`:d?`Today: ${d.res.filter(r=>r.h).length} of ${N} right`:`Play the daily round`;$('when').textContent=d?`Next daily round in ${wait()}`:'Seven mixed questions, one try a day';$('then').textContent=d?'Daily done? Keep going':'Done with the daily?'}
+ if(e)ending();if(S)cats(false);trail();draw();
  if(fresh){if(!S&&was)enter([$('poster'),...$('start').children],40);if(p){enter([$('qc'),$('qt')],50,60);enter([$('rd'),$('trk'),$('back')],30,60)}if(e&&was!=='end')finale()}
  else if(p&&lit)enter([$('rh'),$('rf')],60,320)}
-function finale(){enter($('end').children,70,120);enter($('end').querySelectorAll('.row'),45,320);const e=$('end').querySelector('.pts b'),z=score(S.res),t1=performance.now()+260;if(still)return;const f=t=>{if(!e.isConnected)return;const p=Math.max(0,Math.min(1,(t-t1)/900));e.textContent=Math.round(z*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};f(t1)}
+function finale(){fanfare(S.res.filter(r=>r.h).length);enter($('end').children,70,120);enter($('end').querySelectorAll('.row'),45,320);const e=$('end').querySelector('.pts b'),z=score(S.res),t1=performance.now()+260;if(still)return;const f=t=>{if(!e.isConnected)return;const p=Math.max(0,Math.min(1,(t-t1)/900));e.textContent=Math.round(z*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};f(t1)}
 function begin(n,qs,k){if(n!=null&&db.days[n])S={n,qs:db.days[n].qs||night(n),res:db.days[n].res,i:N-1,end:true};
  else if(n!=null&&db.cur?.n===n){S={...db.cur,i:db.cur.res.length}}
  else S={n,qs:qs||night(n).map(live),res:[],i:0,k};
@@ -442,7 +442,7 @@ function fire(){if(!S||S.end||lit)return;const q=Q(S.qs[S.i]),[a,b]=range(q,c,w)
  const h=xm?Math.abs(v-q.a)<=slack(q):q.a>=a&&q.a<=b;if(xm){c=(v-q.lo)/(q.hi-q.lo);w=1.6}
  S.res.push({s:[q.lo,q.hi],...(xm?{c,w:MIN,h,b:h?XOIL:0,x:1,g:v}:{c,w,h,b:h?bonus(w):0})});db.hist.push([S.qs[S.i][0],xm?0:w,h?1:0]);const id=S.qs[S.i].join('-');db.seen[id]=(db.seen[id]||0)+1;
  if(S.n!=null){if(S.res.length===N){db.days[S.n]={qs:S.qs,res:S.res,on:S.n===now()};if(db.cur?.n===S.n)db.cur=null}else db.cur={n:S.n,qs:S.qs,res:S.res}}
- const was=Number($('to').textContent);save();push();lit=true;t0=performance.now();mood=h?'cheer':'sad';snd(h);show();count(was,left());$('nx').focus({preventScroll:true})}
+ const was=Number($('to').textContent);save();push();lit=true;t0=performance.now();mood=h?'cheer':'sad';chime(h,h&&(xm||w<=8));show();count(was,left());$('nx').focus({preventScroll:true})}
 function count(a,b){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now(),e=$('to'),me=S.res.length,f=t=>{if(!lit||S?.res.length!==me)return;const p=Math.min(1,(t-t0)/400);e.textContent=Math.round(a+(b-a)*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function next(){if(!lit||performance.now()-t0<450)return; // a double tap must not skip the answer
  lit=false;xm=false;typed='';if(S.i===N-1)S.end=true;else{S.i++;c=.5;w=Math.min(14,maxW())}show();if(!S.end)$('band').focus({preventScroll:true})}
@@ -457,11 +457,11 @@ function ending(){const h=S.res.filter(r=>r.h).length,o=left(),D=Object.values(d
  scrollTo(0,0);paintBoards();if(S.n===now())push().then(loadScores);
  $('cp').onclick=async()=>{const t=`Lumbly, ${topic()}\n${S.res.map(r=>r.h?r.x?'🎯':'🚢':'🌊').join('')}\n${h}/${N} right, ${score(S.res)} points, ${o} litres left\n${location.origin+location.pathname}`;
   try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied'}catch{$('cp').textContent='Copying is blocked here'}};
- $('again').onclick=()=>S.n==null?free(S.k):home();if($('oth'))$('oth').onclick=home}
+ $('again').onclick=()=>S.n==null?free(S.k):pick();if($('oth'))$('oth').onclick=pick}
 // A round on one topic (k), as often as you like. Questions you have seen least come first
 function free(k){const seen=i=>[db,...Object.values(db.far||{})].reduce((a,d)=>a+(d.seen?.[k+'-'+i]||0),0);
  begin(null,shuf(POOL[k].map(i=>[k,i]),Math.random).sort((a,b)=>seen(a[1])-seen(b[1])).slice(0,N),k)}
-const home=()=>{seen=seen&&'x';S=null;lit=false;show();scrollTo(0,0)};
+const home=()=>{seen=seen&&'x';S=null;lit=false;show();scrollTo(0,0)},pick=()=>{home();cats(true)};
 $('topics').innerHTML=CATS.map(x=>`<button>${x}</button>`).join('');[...$('topics').children].forEach((b,i)=>b.onclick=()=>free(i));
 function openLog(){const n=now(),D=Object.values(db.days),H=hist();let st=0;for(let i=db.days[n]?.on?n:n-1;db.days[i]?.on;i--)st++;
  const pc=a=>a.length?Math.round(a.filter(x=>x[2]).length/a.length*100):0,hb=(l,a)=>`<div class="hb"><span>${l}</span><div class="tank"><i style="width:${pc(a)}%"></i></div><span>${a.length?pc(a)+'% right':'None yet'}</span></div>`;
@@ -471,18 +471,38 @@ function openLog(){const n=now(),D=Object.values(db.days),H=hist();let st=0;for(
  <h3>By topic</h3>${CATS.map((x,i)=>hb(x,H.filter(y=>y[0]===i))).join('')}
  <h3>Your daily rounds</h3><div class="chips">${Object.keys(db.days).map(Number).sort((a,b)=>b-a).slice(0,30).map(k=>`<button data-n="${k}">${k===n?'Today':'Round '+k}: ${db.days[k].res.filter(r=>r.h).length}/${N}</button>`).join('')||'None yet'}</div>`;
  $('log').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>begin(+b.dataset.n));$('dLog').showModal();$('dLog').scrollTop=0}
-let ac,tk=0;function tick(){if(!db.snd||performance.now()-tk<45)return;tk=performance.now();try{ac??=new AudioContext;ac.resume?.();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=440+w*6;g.gain.setValueAtTime(.012,t);g.gain.exponentialRampToValueAtTime(.0005,t+.025);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.03)}catch{}}
-function snd(h){if(!db.snd)return;try{ac??=new AudioContext;ac.resume?.();const t=ac.currentTime;(h?[[523,0,.12],[659,.09,.12],[784,.18,.12],[1047,.27,.35]]:[[196,0,.2],[165,.16,.2],[123,.32,.45]]).forEach(([f,d,l])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(h?.05:.06,t+d+.04);g.gain.exponentialRampToValueAtTime(.001,t+d+l);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+l)})}catch{}}
-const sl=()=>{$('bSnd').innerHTML=ico(db.snd?'snd':'mute');$('bSnd').setAttribute('aria-pressed',!!db.snd)};sl();$('home').innerHTML=ico('home');$('bLog').innerHTML=ico('book');$('bTop').innerHTML=ico('top');$('bHelp').innerHTML=ico('help');
-$('bSnd').onclick=()=>{db.snd=!db.snd;save();sl()};
+let ac,tk=0;
+// Notes: [frequency, start, length, volume, wave, frequency to slide to]
+function notes(L){if(!db.snd)return;try{ac??=new AudioContext;if(ac.state!=='running')ac.resume?.();const t=ac.currentTime+.01;for(const[f,d,l,v=.12,y='square',to]of L){const o=ac.createOscillator(),g=ac.createGain();o.type=y;o.frequency.setValueAtTime(f,t+d);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d+l);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(v,t+d+.008);g.gain.exponentialRampToValueAtTime(.001,t+d+l);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+l+.02)}}catch{}}
+function tick(){if(performance.now()-tk<45)return;tk=performance.now();notes([[440+w*6,0,.03,.035]])}
+const RIGHT=[[523,0,.12],[659,.09,.12],[784,.18,.12],[1047,.27,.4],[262,.27,.4,.16,'triangle']],WRONG=[[247,0,.18,.1],[208,.16,.18,.1],[156,.32,.5,.1,'square',110],[78,.32,.5,.2,'triangle']];
+// top: a very narrow range or an exact number gets a sparkle on top
+function snd(h,top){notes(h?top?[...RIGHT,[1319,.38,.12,.09],[1568,.46,.12,.09],[2093,.54,.5,.09]]:RIGHT:WRONG)}
+const later=(L,s)=>L.map(([f,d,...x])=>[f,d+s,...x]);
+// The lamp swings on first, then the answer comes up out of the fog
+const chime=(h,top)=>notes([[110,0,.22,.2,'triangle',440],...later(h?top?[...RIGHT,[1319,.38,.12,.09],[1568,.46,.12,.09],[2093,.54,.5,.09]]:RIGHT:WRONG,.24)]);
+const fanfare=k=>notes(k>3?[[392,0,.13],[523,.12,.13],[659,.24,.13],[784,.36,.24],[659,.6,.13],[784,.72,.6],[1047,.72,.6,.08],[131,.36,.3,.2,'triangle'],[262,.72,.6,.2,'triangle']]:[[392,0,.16],[349,.16,.16],[330,.32,.16],[262,.48,.6],[131,.48,.6,.2,'triangle']]);
+// A soft click for every button, except the ones that already make a sound
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.closest('#go,#bSnd,#pad,#qz-name,#qz-ok,#qz-in,#fl,#dk-mode'))notes([[660,0,.05,.05],[880,.04,.06,.05]])},true);
+const sl=()=>{$('bSnd').innerHTML=ico(db.snd?'snd':'mute');$('bSnd').setAttribute('aria-pressed',!!db.snd)};sl();$('home').innerHTML=ico('back');$('bCat').lastElementChild.insertAdjacentHTML('beforeend',ico('down'));$('bLog').innerHTML=ico('book');$('bTop').innerHTML=ico('top');$('bHelp').innerHTML=ico('help');
+$('bSnd').onclick=()=>{db.snd=!db.snd;save();sl();snd(1)};
 // The Atlas comes with about 1 MB of maps and flags, so it loads when someone opens it
 let opening=null;const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
-const getAtlas=()=>opening??=Promise.all([script('atlas-data.js'),script('flags.js'),script('atlas.js')]).then(()=>{atlas=Atlas({$,ico,snd,tick,still,enter,day:now,back:b=>{$('home').innerHTML=ico(b?'back':'home');$('home').title=b?'Back':'Home';$('home').setAttribute('aria-label',b?'Back':'Home')},dirty:()=>{mapNew=true},sync:syncAtlas});return syncAtlas(true)}).catch(()=>{opening=null;throw 0});
+const getAtlas=()=>opening??=Promise.all([script('atlas-data.js'),script('flags.js'),script('atlas.js')]).then(()=>{atlas=Atlas({$,ico,snd,tick,still,enter,day:now,back:()=>setTimeout(trail),dirty:()=>{mapNew=true},sync:syncAtlas});return syncAtlas(true)}).catch(()=>{opening=null;throw 0});
 let mapNew=false,mapJob=null;
 // One private document per person. Read before writing, so two devices add up
 function syncAtlas(first){if(!cloud.on||cloud.can===false||!atlas||(!mapNew&&first!==true)||mapJob)return mapJob;const D=cloud.db.doc(mine()+'/atlas');return mapJob=(async()=>{await null;try{const s=await D.get();if(s.exists)atlas.merge(s.data());if(mapNew||first!==true){mapNew=false;await D.set(JSON.parse(JSON.stringify(atlas.data())))}}catch{mapNew=true}finally{mapJob=null}})()}
 $('bAtlas').onclick=async()=>{const b=$('atN'),t=b.textContent;b.textContent='Loading maps';try{getAtlas();for(let i=0;i<200&&!atlas&&opening;i++)await new Promise(r=>setTimeout(r,50));if(!atlas)throw 0;b.textContent=t;atlas.show()}catch{b.textContent='Loading failed. Tap to try again'}};
-$('home').onclick=()=>{if(atlas?.on()){if(!atlas.back())return}home()};$('bHelp').onclick=()=>$('dHelp').showModal();$('bLog').onclick=openLog;
+const goBack=()=>{if(atlas?.on()){if(!atlas.back())return}home()};$('home').onclick=goBack;
+// The arrow is there on every screen but the front page. The phone's own back gesture does the same,
+// so it never throws a player out of the game: away from the front page there is one extra step in the history
+const away=()=>!!(S||atlas?.on());
+function trail(){const a=away();document.body.classList.toggle('front',!a);try{if(a&&!history.state?.away)history.pushState({away:1},'');else if(!a&&history.state?.away)history.back()}catch{}}
+addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');if(d)d.close();else if(away()&&!history.state?.away)goBack();setTimeout(trail)});
+function cats(on){const st=$('stage');st.style.minHeight='';if(on)st.style.minHeight=st.offsetHeight+'px';$('topics').hidden=!on;$('bCat').setAttribute('aria-expanded',on);if(on){enter($('topics').children,18);$('topics').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})}}
+$('bCat').onclick=()=>cats($('topics').hidden);
+let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;$('stage').style.minHeight=''}});
+$('bHelp').onclick=()=>$('dHelp').showModal();$('bLog').onclick=openLog;
 $('bDay').onclick=()=>begin(now());$('go').onclick=fire;$('nx').onclick=next;
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 const at=e=>{const m=X(0);return(e.clientX-$('stage').getBoundingClientRect().left-m)/(W-2*m)};
