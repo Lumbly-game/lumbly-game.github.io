@@ -187,7 +187,7 @@ dialog .stats{grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:16px}
 <script>{
 const $=i=>document.getElementById(i),CATS=Object.keys(QUESTIONS),N=7,OIL=100,MIN=4,PER=14,KEY='strijklicht1';
 const RANK=['Blackout','Tealight','Torch','Storm lantern','Harbour light','Beacon','Head keeper','North Star'];
-let db={days:{},hist:[],cur:null,snd:true,seen:{}};
+let db={days:{},hist:[],cur:null,snd:true,seen:{},last:{}};
 try{db=Object.assign(db,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}};
 // Fixed order per night: everyone gets the same questions on the same date
@@ -197,10 +197,23 @@ const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t
 const shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mod=(a,b)=>(a%b+b)%b;
 // Retired questions stay in the file for old rounds, but are no longer drawn
-const POOL=CATS.map((x,c)=>QUESTIONS[x].map((_,i)=>i).filter(i=>SWAP[c]?.[i]==null)),SIZE=Math.min(...POOL.map(a=>a.length));
-function night(n){if(n<8)return early(n);const T=CATS.length*SIZE,out=[];
- for(let i=0;i<N;i++){const s=(n-8)*N+i,cyc=Math.floor(s/T),p=mod(s,T),c=p%CATS.length,a=shuf(POOL[c],rng(cyc*131+c*17+9)),cut=QUESTIONS[CATS[c]].length-FRESH;
-  if(!cyc)a.sort((x,y)=>(y>=cut)-(x>=cut));out.push([c,a[Math.floor(p/CATS.length)]])}
+const POOL=CATS.map((x,c)=>QUESTIONS[x].map((_,i)=>i).filter(i=>SWAP[c]?.[i]==null));
+// Rounds 8 and 9, drawn from the questions there were at the time
+const OLD=[22,22,22,24,24,23,23,24,24,23,22];
+function mid(n){const pool=POOL.map((a,c)=>a.filter(i=>i<OLD[c])),T=CATS.length*Math.min(...pool.map(a=>a.length)),out=[];
+ for(let i=0;i<N;i++){const s=(n-8)*N+i,c=s%CATS.length,a=shuf(pool[c],rng(c*17+9)),cut=OLD[c]-FRESH;
+  a.sort((x,y)=>(y>=cut)-(x>=cut));out.push([c,a[Math.floor(s/CATS.length)]])}
+ return shuf(out,rng(n*7919))}
+// From round 10: each topic goes through all its questions in one fixed order before any comes back.
+// Adding questions later? Append them, then add [first round, [questions per topic]] here with a future
+// round, so earlier nights stay as they were. New questions come first, then those used longest ago.
+const ERAS=[[10,[68,69,73,75,71,69,70,70,73,71,70]]],plan={};
+function order(e,c){return plan[e+'-'+c]??=(()=>{const[from,size]=ERAS[e],was=e?ERAS[e-1][1]:OLD,last={};
+ for(let n=1;n<from;n++)for(const[k,i]of night(n))if(k===c)last[i]=n;
+ return shuf(POOL[c].filter(i=>i<size[c]),rng(from*131+c*17)).sort((x,y)=>(last[x]||0)-(last[y]||0)||(y>=was[c])-(x>=was[c]))})()}
+function night(n){if(n<8)return early(n);if(n<ERAS[0][0])return mid(n);
+ let e=ERAS.length-1;while(n<ERAS[e][0])e--;const out=[];
+ for(let i=0;i<N;i++){const s=(n-ERAS[e][0])*N+i,c=s%CATS.length,a=order(e,c);out.push([c,a[Math.floor(s/CATS.length)%a.length]])}
  return shuf(out,rng(n*7919))}
 // Rounds 1 to 7, from before the new questions
 function early(n){const T=CATS.length*PER,out=[];
@@ -373,7 +386,7 @@ let pulled=-1e9;
 async function pull(){if(!cloud.on||performance.now()-pulled<2e4)return;pulled=performance.now();
  try{const[snap,me]=await Promise.all([cloud.db.collection(mine()).get(),cloud.db.doc('scores/'+cloud.uid).get()]);
   // Someone else used this browser before: their progress is safe in their own account
-  if(db.uid&&db.uid!==cloud.uid){db={days:{},hist:[],cur:null,snd:db.snd,seen:{}};S=null;lit=false;if(atlas)atlas.wipe();else try{localStorage.removeItem('strijklicht-atlas')}catch{}}
+  if(db.uid&&db.uid!==cloud.uid){db={days:{},hist:[],cur:null,snd:db.snd,seen:{},last:{}};S=null;lit=false;if(atlas)atlas.wipe();else try{localStorage.removeItem('strijklicht-atlas')}catch{}}
   if(cloud.can!==false)db.uid=cloud.uid;db.dev??=Math.random().toString(36).slice(2,10);db.up??={};
   const n=now(),far={},had=!!db.days[n];
   for(const d of snap.docs){const x=d.data();if(d.id.startsWith('day-')&&known(x.qs)&&okRes(x.res,N)){const k=+d.id.slice(4);db.days[k]={qs:x.qs,res:x.res,on:!!x.on};db.up[k]=1}
@@ -440,7 +453,7 @@ function begin(n,qs,k){if(n!=null&&db.days[n])S={n,qs:db.days[n].qs||night(n),re
  lit=false;xm=false;typed='';$('go').disabled=false;c=.5;w=14;seen=seen&&'x';$('hint').hidden=hist().length>1;document.querySelectorAll('dialog[open]').forEach(d=>d.close());show()}
 function fire(){if(!S||S.end||lit)return;const q=Q(S.qs[S.i]),[a,b]=range(q,c,w),v=xm?guess(q):0;if(xm&&(v==null||v<q.lo||v>q.hi))return;
  const h=xm?Math.abs(v-q.a)<=slack(q):q.a>=a&&q.a<=b;if(xm){c=(v-q.lo)/(q.hi-q.lo);w=1.6}
- S.res.push({s:[q.lo,q.hi],...(xm?{c,w:MIN,h,b:h?XOIL:0,x:1,g:v}:{c,w,h,b:h?bonus(w):0})});db.hist.push([S.qs[S.i][0],xm?0:w,h?1:0]);const id=S.qs[S.i].join('-');db.seen[id]=(db.seen[id]||0)+1;
+ S.res.push({s:[q.lo,q.hi],...(xm?{c,w:MIN,h,b:h?XOIL:0,x:1,g:v}:{c,w,h,b:h?bonus(w):0})});db.hist.push([S.qs[S.i][0],xm?0:w,h?1:0]);const id=S.qs[S.i].join('-');db.seen[id]=(db.seen[id]||0)+1;db.last[id]=Date.now();
  if(S.n!=null){if(S.res.length===N){db.days[S.n]={qs:S.qs,res:S.res,on:S.n===now()};if(db.cur?.n===S.n)db.cur=null}else db.cur={n:S.n,qs:S.qs,res:S.res}}
  const was=Number($('to').textContent);save();push();lit=true;t0=performance.now();mood=h?'cheer':'sad';chime(h,h&&(xm||w<=8));show();count(was,left());$('nx').focus({preventScroll:true})}
 function count(a,b){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now(),e=$('to'),me=S.res.length,f=t=>{if(!lit||S?.res.length!==me)return;const p=Math.min(1,(t-t0)/400);e.textContent=Math.round(a+(b-a)*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -458,9 +471,11 @@ function ending(){const h=S.res.filter(r=>r.h).length,o=left(),D=Object.values(d
  $('cp').onclick=async()=>{const t=`Lumbly, ${topic()}\n${S.res.map(r=>r.h?r.x?'🎯':'🚢':'🌊').join('')}\n${h}/${N} right, ${score(S.res)} points, ${o} litres left\n${location.origin+location.pathname}`;
   try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied'}catch{$('cp').textContent='Copying is blocked here'}};
  $('again').onclick=()=>S.n==null?free(S.k):pick();if($('oth'))$('oth').onclick=pick}
-// A round on one topic (k), as often as you like. Questions you have seen least come first
-function free(k){const seen=i=>[db,...Object.values(db.far||{})].reduce((a,d)=>a+(d.seen?.[k+'-'+i]||0),0);
- begin(null,shuf(POOL[k].map(i=>[k,i]),Math.random).sort((a,b)=>seen(a[1])-seen(b[1])).slice(0,N),k)}
+// A round on one topic (k), as often as you like. Questions you have seen least come first, then those
+// seen longest ago. What the daily rounds of the next 30 days will ask is left out
+function free(k){const seen=i=>[db,...Object.values(db.far||{})].reduce((a,d)=>a+(d.seen?.[k+'-'+i]||0),0),n=now(),soon=new Set;
+ for(let d=n;d<n+30;d++)for(const[c,i]of night(d))if(c===k)soon.add(i);
+ begin(null,shuf(POOL[k].filter(i=>!soon.has(i)).map(i=>[k,i]),Math.random).sort((a,b)=>seen(a[1])-seen(b[1])||(db.last[k+'-'+a[1]]||0)-(db.last[k+'-'+b[1]]||0)).slice(0,N),k)}
 const home=()=>{seen=seen&&'x';S=null;lit=false;show();scrollTo(0,0)},pick=()=>{home();cats(true)};
 $('topics').innerHTML=CATS.map(x=>`<button>${x}</button>`).join('');[...$('topics').children].forEach((b,i)=>b.onclick=()=>free(i));
 function openLog(){const n=now(),D=Object.values(db.days),H=hist();let st=0;for(let i=db.days[n]?.on?n:n-1;db.days[i]?.on;i--)st++;
