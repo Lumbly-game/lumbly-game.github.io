@@ -1,0 +1,31 @@
+{
+ "mode": "uitleg",
+ "hook": "This is Lumbly. Every answer is a number.",
+ "q": [
+  {
+   "say": "You don't have to be exact. Just drag a range."
+  },
+  {
+   "say": "The narrower your range, the more oil you win."
+  },
+  {
+   "say": "Miss it, and you lose the oil."
+  },
+  {
+   "say": "The daily game is seven questions."
+  },
+  {
+   "say": "Finished? Pick a category, and keep playing."
+  },
+  {
+   "say": "Or try the other game mode, and learn the world map."
+  },
+  {
+   "say": "And all one hundred and ninety-seven flags."
+  }
+ ],
+ "end": {
+  "say": "Play it free, no account needed."
+ },
+ "caption": "How Lumbly works 💡 New questions every day. Play free: lumbly-game.github.io #trivia #quiz #dailygame #geography #browsergame"
+}

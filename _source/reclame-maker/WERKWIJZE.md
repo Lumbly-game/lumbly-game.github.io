@@ -10,3 +10,5 @@ Drie video's per dag om 12:43, 18:43 en 21:43 (Nederlandse tijd). Namen: MMDD-<1
 - Verander per dag een ding tegelijk (titel, aantal vragen, moeilijkheid, tempo).
 
 Maken: spec/<naam>.json, dan ./maak.sh <naam>... en klaar/<naam>.png en het log bekijken, dan ./zet-online.sh <naam>...
+
+De uitlegvideo (uitleg.js, spec/uitleg.json, 29 december 09:00) is een extra video om vast te zetten. Hij telt niet mee voor de drie per dag en niet in de vergelijking.
