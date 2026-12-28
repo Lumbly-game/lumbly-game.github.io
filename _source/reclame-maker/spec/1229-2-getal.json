@@ -1,0 +1,50 @@
+{
+ "mode": "numbers",
+ "title": "Guess the <em>year!</em>",
+ "hook": "Guess the year!",
+ "q": [
+  {
+   "c": [
+    9,
+    22
+   ],
+   "ask": "Google?",
+   "guess": 1997,
+   "w": 9,
+   "say": "Nineteen ninety-eight!"
+  },
+  {
+   "c": [
+    8,
+    21
+   ],
+   "ask": "The Oreo?",
+   "guess": 1950,
+   "w": 9,
+   "say": "No way. Nineteen twelve!"
+  },
+  {
+   "c": [
+    9,
+    20
+   ],
+   "ask": "The QR code?",
+   "guess": 1993,
+   "w": 8,
+   "say": "Nineteen ninety-four!"
+  },
+  {
+   "c": [
+    8,
+    2
+   ],
+   "say": "And Coca-Cola? Comment your guess."
+  }
+ ],
+ "end": {
+  "tag": "The number guessing game",
+  "ask": "What's your guess?",
+  "say": "Play it free."
+ },
+ "caption": "The Oreo is older than you think 🍪 What year was Coca-Cola invented? 👇 Play free: lumbly-game.github.io #trivia #quiz #guesstheyear #funfacts #history"
+}

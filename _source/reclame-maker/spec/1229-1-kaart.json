@@ -1,0 +1,61 @@
+{
+ "mode": "atlas",
+ "deck": "c-w",
+ "title": "Name <em>5 countries</em>",
+ "hook": "Can you name five countries?",
+ "q": [
+  {
+   "i": "c.EGY",
+   "o": [
+    "c.LBY",
+    "c.SDN",
+    "c.SAU"
+   ],
+   "think": 2.0,
+   "say": "Egypt!"
+  },
+  {
+   "i": "c.VNM",
+   "o": [
+    "c.THA",
+    "c.KHM",
+    "c.LAO"
+   ],
+   "say": "Vietnam!"
+  },
+  {
+   "i": "c.PRY",
+   "o": [
+    "c.URY",
+    "c.BOL",
+    "c.ECU"
+   ],
+   "pick": "c.URY",
+   "say": "Not Uruguay. Paraguay!"
+  },
+  {
+   "i": "c.LVA",
+   "o": [
+    "c.LTU",
+    "c.EST",
+    "c.BLR"
+   ],
+   "say": "Latvia!"
+  },
+  {
+   "i": "c.ERI",
+   "o": [
+    "c.DJI",
+    "c.SOM",
+    "c.ETH"
+   ],
+   "say": "And number five? Tell me in the comments."
+  }
+ ],
+ "end": {
+  "tag": "Learn the whole map",
+  "ask": "What was number 5?",
+  "say": "Learn the whole map, free."
+ },
+ "caption": "Number 3 is a trap 🌍 Can you name number 5? 👇 Play free: lumbly-game.github.io #geography #mapquiz #worldmap #quiz #trivia"
+}
