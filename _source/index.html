@@ -49,7 +49,9 @@ body.front #home{visibility:hidden}header svg{width:28px;height:28px;fill:var(--
 .tank::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 8px,var(--k) 8px 10px)}
 .oil .tank{max-width:200px}.tank i{background:var(--beam)}.tank b{background:var(--red)}
 #to{min-width:28px;text-align:right;color:var(--ink)}
-#modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 4px 0}#modes button,.tabs button{min-height:44px;font-size:23px;color:var(--soft)}
+#modes{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px;margin:14px 4px 0}#modes button,.tabs button{min-height:44px;font-size:23px;color:var(--soft)}
+#modes button{padding-inline:4px;white-space:nowrap}#mH{margin-left:8px}#mH b{color:var(--beam)}#mH:disabled{cursor:default;color:#6f8b88;background:var(--bg2)}#mH:disabled b{color:inherit}
+.cut{top:0;height:52px;background:repeating-linear-gradient(135deg,#05090d 0 6px,#17323c 6px 10px)}
 #modes button[aria-pressed=true]{background:var(--ink);color:var(--pk)}#modes button:active,#pad button:active{transform:none;filter:brightness(1.3)}
 #how{display:grid}#how>*{grid-area:1/1}#pad{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 4px;align-content:center}#pad button{font-size:30px;padding:4px 0;min-height:44px}#pad button:nth-child(6n){font-size:20px;color:var(--soft)}
 .main:disabled{background:#5a5a48;color:#1b1a17;cursor:default;box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k),inset 0 -8px 0 #45463a}#cost.warn{color:#ff8579}
@@ -138,6 +140,7 @@ dialog .stats{grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:16px}
 @media(min-width:700px){#q{padding:20px 220px 0}#nm{text-align:left}}
 @media(min-width:760px){#al-decks{grid-template-columns:repeat(3,minmax(0,1fr))}#qz-name{grid-template-columns:repeat(4,1fr)}#topics{grid-template-columns:repeat(6,minmax(0,1fr))}dialog .stats{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#fleet .near{background:conic-gradient(from 45deg,#f0953c 0 0) center/100% 8px no-repeat}#ov .near{background:#f0953c;color:var(--pk)}#res.near h3{color:#ffb35c}.row.near svg{fill:#c9822e}.row.near em{color:#8a5210}.near .bar b{background:#c9822e}
 </style>
 </head><body>
 <div id="app">
@@ -149,8 +152,8 @@ dialog .stats{grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:16px}
 <div id="start"><button class="main" id="bDay"></button><div id="when"></div><button class="row" id="bCat" aria-expanded="false" aria-controls="topics"><b>Categories</b><span>Pick a topic</span></button><div id="topics" hidden></div><p id="then"></p><button class="row" id="bAtlas"><b>Practise geography</b><span id="atN"></span></button></div>
 <div id="turn" hidden>
 <div class="oil"><div id="fleet" role="img"></div><span>Oil</span><div class="tank"><i id="ti"></i><b id="tb"></b></div><span id="to"></span></div>
-<div id="cell"><div id="play"><div id="modes" role="group" aria-label="How to answer"><button id="mR">Range</button><button id="mX">Exact number</button></div><p id="hint">Drag the white ends around the answer</p><output id="rd"></output>
-<div id="how"><div id="trk"><div id="rail" class="rule"></div><div id="band" role="slider" tabindex="0" aria-label="Move your range"></div><div id="ha" role="slider" tabindex="0" aria-label="Lowest value"></div><div id="hb" role="slider" tabindex="0" aria-label="Highest value"></div><div id="tl"></div></div>
+<div id="cell"><div id="play"><div id="modes" role="group" aria-label="How to answer"><button id="mR">Range</button><button id="mX" aria-label="Exact number">Exact</button><button id="mH"></button></div><p id="hint">Drag the white ends around the answer</p><output id="rd"></output>
+<div id="how"><div id="trk"><div id="rail" class="rule"></div><div id="cl" class="cut" hidden></div><div id="cr" class="cut" hidden></div><div id="band" role="slider" tabindex="0" aria-label="Move your range"></div><div id="ha" role="slider" tabindex="0" aria-label="Lowest value"></div><div id="hb" role="slider" tabindex="0" aria-label="Highest value"></div><div id="tl"></div></div>
 <div id="pad" role="group" aria-label="Number keys"></div></div>
 <div id="back"><span id="cost"></span><span id="win"></span></div><button class="main" id="go">Light the lamp</button></div>
 <div id="res" class="off" aria-live="polite"><h3 id="rh"></h3><p id="rf"></p><button class="main" id="nx"></button></div></div></div>
@@ -167,7 +170,10 @@ dialog .stats{grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:16px}
 <p><b>Give a range</b>Every answer is a number: a year, a height, a count. Drag the white ends to set your range, or drag the yellow part to move it. You're right if the answer is inside.</p>
 <p><b>Your range costs oil</b>You start with 100 litres for seven questions. A range that covers 10% of the scale costs 10 litres. The smallest costs 4, and that much is always kept aside for each question to come.</p>
 <p><b>Being right wins oil back</b>The narrower your range, the more you get: 15 litres for a range of 4%, 8 for 14%, 1 for a very wide one. A miss wins nothing.</p>
-<p><b>Know it exactly?</b>Tap Exact number and type your answer. It costs 4 oil. Get it right and you win 25 oil and 50 extra points. Years must match exactly, other numbers may be 1% off. Wrong is a miss.</p>
+<p><b>So close</b>Is the answer just outside your range, by no more than 5% of the scale? Then you get half of the oil you spent back. It doesn't count as right.</p>
+<p><b>One hint per round</b>A hint costs 8 oil and takes away half of the scale. The answer is in the part that's left.</p>
+<p><b>From easy to hard</b>The daily round starts with the best known answers and gets harder.</p>
+<p><b>Know it exactly?</b>Tap Exact and type your answer. It costs 4 oil. Get it right and you win 25 oil and 50 extra points. Years must match exactly, other numbers may be 1% off. Wrong is a miss.</p>
 <p><b>Score</b>100 points per right answer, 50 extra for an exact one, plus the oil you have left times the number of right answers.</p>
 <p><b>One daily round</b>Seven mixed questions, the same for everyone, one try a day. Leave halfway and you continue where you were. Topics are unlimited.</p>
 <p><b>Atlas</b>Learn countries, capitals, cities, seas, rivers and provinces on a map, and the flag of every country. A place or flag lights up once you can find it yourself. It comes back after 1, 3, 7, 21 and 60 days, and shines brighter each time you still know it. In hard mode you type the name instead of picking it from four. Map data: Natural Earth, US Census, GeoNames and world-countries. Flags: flag-icons.</p>
@@ -205,9 +211,19 @@ function order(e,c){return plan[e+'-'+c]??=(()=>{const[from,size]=ERAS[e],was=e?
  for(let n=1;n<from;n++)for(const[k,i]of night(n))if(k===c)last[i]=n;
  return shuf(POOL[c].filter(i=>i<size[c]),rng(from*131+c*17)).sort((x,y)=>(last[x]||0)-(last[y]||0)||(y>=was[c])-(x>=was[c]))})()}
 function night(n){if(n<8)return early(n);if(n<ERAS[0][0])return mid(n);
- let e=ERAS.length-1;while(n<ERAS[e][0])e--;const out=[];
- for(let i=0;i<N;i++){const s=(n-ERAS[e][0])*N+i,c=s%CATS.length,a=order(e,c);out.push([c,a[Math.floor(s/CATS.length)%a.length]])}
- return shuf(out,rng(n*7919))}
+ let e=ERAS.length-1;while(n<ERAS[e][0])e--;const d=n-ERAS[e][0];
+ return shuf((d<SPAN?plan['r'+e]??=fair(e):[])[d]||draft(e,d),rng(n*7919)).sort((a,b)=>level(a)-level(b))}
+const SPAN=500,draft=(e,d)=>[...Array(N)].map((_,i)=>{const s=d*N+i,c=s%CATS.length,a=order(e,c);return[c,a[Math.floor(s/CATS.length)%a.length]]});
+// At least two familiar questions a night: a night that has fewer trades with the nearest night that can spare one,
+// within the same topic and the same pass through it, so nothing comes back early. Editing EASY or HARD
+// for old questions would change nights that have been played
+function fair(e){const R=[...Array(SPAN)].map((_,d)=>draft(e,d)),pass=(d,i)=>Math.floor(Math.floor((d*N+i)/CATS.length)/order(e,R[d][i][0]).length),easy=q=>q.filter(x=>!level(x)).length;
+ for(let d=0;d<SPAN;d++)for(let t=0;t<2&&easy(R[d])<2;t++)trade:for(let g=1;g<SPAN;g++)for(const o of[d+g,d-g])if(R[o]&&easy(R[o])>2)for(let i=0;i<N;i++)if(level(R[d][i]))for(let j=0;j<N;j++)
+  if(R[o][j][0]===R[d][i][0]&&!level(R[o][j])&&pass(o,j)===pass(d,i)){[R[d][i],R[o][j]]=[R[o][j],R[d][i]];break trade}
+ return R}
+// 0 is familiar, 2 is hard: a round starts easy and builds up
+// (just after an update a browser can still hold the older questions.js, without these lists)
+const level=([c,i])=>typeof EASY==='undefined'?1:EASY[c].includes(i)?0:HARD[c].includes(i)?2:1;
 // Rounds 1 to 7, from before the new questions
 function early(n){const T=CATS.length*PER,out=[];
  for(let i=0;i<N;i++){const s=(n-1)*N+i,cyc=Math.floor(s/T),p=mod(s,T),c=p%CATS.length;
@@ -228,8 +244,12 @@ ICO.back=['............','....##......','...##.......','..##........','.########
 const ico=n=>`<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${ICO[n].flatMap((r,y)=>[...r].map((c,x)=>c==='#'?`<path d="M${x} ${y+.5}h1v1h-1z"/>`:'')).join('')}</svg>`;
 let atlas=null,drag=null,grab=0,S=null,W=0,H=0,c=.5,w=14,lit=false,hor=0,lamp=[0,0];
 // Oil won back on a hit: 15 litres for the narrowest beam, down to 1. Older saved results have no b.
-const bonus=w=>Math.max(1,Math.round((24-w)*.75)),rest=r=>OIL-r.reduce((a,x)=>a+x.w-(x.b||0),0);
-const left=()=>rest(S.res);
+const bonus=w=>Math.max(1,Math.round((24-w)*.75)),rest=r=>OIL-r.reduce((a,x)=>a+x.w+(x.t||0)-(x.b||0),0);
+// One hint per round: half of the scale falls away. S.hint is [question, start of the half that stays, 0 to .5]
+const HINT=8,NEAR=.05,hinted=()=>!!S?.hint&&S.hint[0]===S.i,lim=()=>hinted()?[S.hint[1],S.hint[1]+.5]:[0,1];
+const canHint=()=>!!S&&!S.end&&!lit&&!S.hint&&rest(S.res)-HINT>=MIN*(N-S.res.length);
+const left=()=>rest(S.res)-(S.hint&&S.hint[0]===S.res.length?HINT:0);
+let moved=false; // a range nobody touched can't be nearly right, and after a hint it can't be used
 const maxW=()=>Math.min(50,left()-MIN*(N-S.res.length-1));
 const range=(q,c,w)=>[Math.round(q.lo+(c-w/200)*(q.hi-q.lo)),Math.round(q.lo+(c+w/200)*(q.hi-q.lo))];
 // Exact answers: g is the number typed. Years must match, other numbers may be 1% off
@@ -337,31 +357,33 @@ function paint(){
  const m=!S?'idle':dawn?(S.res.filter(x=>x.h).length>3?'cheer':'idle'):lit?mood:'idle';put(sprite('m'+m,MAN[m]),cx-19,ch-5-(m==='cheer'&&!still&&Math.floor(T/2)%2?2:0));
  const mp=(performance.now()-mix0)/340;if(old&&mp<1&&!still){const t=layer(),h=t.getContext('2d');h.drawImage(old,Math.round((cw-old.width)/2),ch-old.height);h.globalCompositeOperation='destination-in';h.fillStyle=mask(h,Math.round(16*(1-mp)));h.fillRect(0,0,cw,ch);g.drawImage(t,0,0)}else if(mp>=1)old=null}
 const ticks=q=>(W<520?[0,.5,1]:[0,.25,.5,.75,1]).map(p=>`<span style="left:${X(p)}px;top:${hy*P-34}px">${fmt(Math.round(q.lo+p*(q.hi-q.lo)),q)}</span>`).join('');
-function aimX(){const q=Q(S.qs[S.i]),v=guess(q),ok=v!=null&&v>=q.lo&&v<=q.hi,p=v==null?.5:Math.max(0,Math.min(1,(v-q.lo)/(q.hi-q.lo))),l=left(),full=Math.max(OIL,l);beam(p-.008,p+.008);
+const ends=q=>lim().map(p=>Math.round(q.lo+p*(q.hi-q.lo)));
+function aimX(){const q=Q(S.qs[S.i]),v=guess(q),[lo,hi]=ends(q),ok=v!=null&&v>=lo&&v<=hi,p=v==null?.5:Math.max(0,Math.min(1,(v-q.lo)/(q.hi-q.lo))),l=left(),full=Math.max(OIL,l);beam(p-.008,p+.008);
  $('ti').style.width=(l-MIN)/full*100+'%';$('tb').style.width=MIN/full*100+'%';$('to').textContent=l;$('ov').innerHTML=ticks(q);
  $('rd').textContent=q.u==='K'?'K '+(v??'?'):(v==null?'?':fmt(v,q))+un(q);$('go').disabled=!ok;
- $('cost').className=v!=null&&!ok?'warn':'';$('cost').textContent=v!=null&&!ok?`From ${fmt(q.lo,q)} to ${fmt(q.hi,q)}`:`Costs ${MIN} oil`;$('win').innerHTML=`${slack(q)?'Within 1%':'If exact'} <b>+${XOIL} oil</b>`}
+ $('cost').className=v!=null&&!ok?'warn':'';$('cost').textContent=v!=null&&!ok?`From ${fmt(lo,q)} to ${fmt(hi,q)}`:hinted()&&v==null?`From ${fmt(lo,q)} to ${fmt(hi,q)}`:`Costs ${MIN} oil`;$('win').innerHTML=`${slack(q)?'Within 1%':'If exact'} <b>+${XOIL} oil</b>`}
 function mode(x){if(!S||S.end||lit)return;xm=x;typed='';$('go').disabled=false;$('ov').innerHTML='';modes();aim();place()}
-function modes(){$('mR').setAttribute('aria-pressed',!xm);$('mX').setAttribute('aria-pressed',xm);$('trk').classList.toggle('off',xm);$('pad').classList.toggle('off',!xm);$('sc').classList.toggle('aim',!!S&&!S.end&&!lit&&!xm);$('hint').textContent=xm?'Type the number you think it is':'Drag the white ends around the answer'}
+function modes(){$('mR').setAttribute('aria-pressed',!xm);$('mX').setAttribute('aria-pressed',xm);$('trk').classList.toggle('off',xm);$('pad').classList.toggle('off',!xm);$('sc').classList.toggle('aim',!!S&&!S.end&&!lit&&!xm);const hb=$('mH'),on=hinted();hb.disabled=!canHint();hb.innerHTML=S?.hint?'Hint used':`Hint <b>−${HINT} oil</b>`;const[L,Z]=lim(),m=x=>X(x)-off;$('cl').hidden=$('cr').hidden=!on;if(on){$('cl').style.left=m(0)+'px';$('cl').style.width=m(L)-m(0)+'px';$('cr').style.left=m(Z)+'px';$('cr').style.width=m(1)-m(Z)+'px'}$('hint').textContent=xm?'Type the number you think it is':'Drag the white ends around the answer'}
 function press(k){if(!xm||lit)return;const q=Q(S.qs[S.i]);if(k==='Del')typed=typed.slice(0,-1);else if(k==='Clear')typed='';else if(typed.length<String(Math.max(Math.abs(q.lo),Math.abs(q.hi))).length)typed=typed==='0'?k:typed+k;tick();aim()}
-function aim(){if(xm&&!lit)return aimX();$('cost').className='';const m=maxW();if(!lit){w=Math.max(MIN,Math.min(w,m));c=Math.max(w/200,Math.min(1-w/200,c))}
+function aim(){if(xm&&!lit)return aimX();$('cost').className='';const m=maxW();if(!lit){w=Math.max(MIN,Math.min(w,m));const[L,Z]=lim();c=Math.max(L+w/200,Math.min(Z-w/200,c))}
  const q=Q(S.qs[S.i]),[a,b]=range(q,c,w),l=left();beam(c-w/200,c+w/200);
  const use=lit?0:w,full=Math.max(OIL,l);$('ti').style.width=(l-use)/full*100+'%';$('tb').style.width=use/full*100+'%';$('to').textContent=l;
  if(lit)return;
+ const stuck=hinted()&&!moved;$('go').disabled=stuck;
  $('rd').textContent=a===b?val(a,q):q.u==='K'?`K ${a} – ${b}`:`${fmt(a,q)} – ${fmt(b,q)}${un(q)}`;
- $('cost').textContent=`Costs ${w} oil${w===m?', your maximum':''}`;$('win').innerHTML=`If right <b>+${bonus(w)} oil</b>`;
+ $('cost').textContent=stuck?'Move your range first':`Costs ${w} oil${w===m?', your maximum':''}`;$('win').innerHTML=`If right <b>+${bonus(w)} oil</b>`;
  for(const[e,v]of[['ha',a],['hb',b],['band',Math.round((a+b)/2)]]){$(e).setAttribute('aria-valuemin',q.lo);$(e).setAttribute('aria-valuemax',q.hi);$(e).setAttribute('aria-valuenow',v);$(e).setAttribute('aria-valuetext',val(v,q))}
  const txt=$('rd').textContent;if(drag&&txt!==said)tick();said=txt}
 // The bar lines up with the sea above it, so the beam always ends right over the range
 let off=0,said='',lab='';
 function place(){if(!S||S.end)return;const A=X(V[0])-off,Z=X(V[1])-off,m=(e,x)=>$(e).style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;m('band',A);$('band').style.width=(Z-A).toFixed(1)+'px';m('ha',A-28);m('hb',Z)}
-function ruler(){const q=Q(S.qs[S.i]),k=[W,...S.qs[S.i]].join();if(k===lab)return;lab=k;off=$('trk').getBoundingClientRect().left-$('stage').getBoundingClientRect().left;const x=v=>X(v)-off;$('rail').style.left=x(0)+'px';$('rail').style.width=x(1)-x(0)+'px';
+function ruler(){const q=Q(S.qs[S.i]),k=[W,...S.qs[S.i]].join();if(k===lab)return;lab=k;off=$('trk').getBoundingClientRect().left-$('stage').getBoundingClientRect().left;modes();const x=v=>X(v)-off;$('rail').style.left=x(0)+'px';$('rail').style.width=x(1)-x(0)+'px';
  $('tl').innerHTML=(W<520?[0,.5,1]:[0,.25,.5,.75,1]).map(p=>`<span style="position:absolute;left:${x(p)}px">${fmt(Math.round(q.lo+p*(q.hi-q.lo)),q)}</span>`).join('')}
 // Move one part of the range: 'ha' low end, 'hb' high end, 'band' everything
-function part(k,p){const a=c-w/200,b=c+w/200,m=maxW(),cl=v=>Math.max(MIN,Math.min(m,Math.round(v*100)));
- if(k==='ha'){w=cl(b-Math.max(0,p));c=b-w/200}else if(k==='hb'){w=cl(Math.min(1,p)-a);c=a+w/200}else c=p;aim()}
+function part(k,p){const[L,Z]=lim(),c0=c,w0=w,a=c-w/200,b=c+w/200,m=maxW(),cl=v=>Math.max(MIN,Math.min(m,Math.round(v*100)));
+ if(k==='ha'){w=cl(b-Math.max(L,p));c=b-w/200}else if(k==='hb'){w=cl(Math.min(Z,p)-a);c=a+w/200}else c=p;aim();if(!moved&&(w!==w0||Math.abs(c-c0)>.002)){moved=true;aim()}}
 function reveal(){const q=Q(S.qs[S.i]),r=S.res[S.i],y=hy*P,x=X((q.a-q.lo)/(q.hi-q.lo)),t=val(q.a,q),hw=t.length*6+24;
- $('ov').innerHTML=ticks(q)+`<span class="tag ${r.h?'':'no'}" style="left:${Math.max(hw,Math.min(W-hw,x))}px;top:${y+7*P+8}px">${t}</span>`;
+ $('ov').innerHTML=ticks(q)+`<span class="tag ${r.h?'':r.k?'near':'no'}" style="left:${Math.max(hw,Math.min(W-hw,x))}px;top:${y+7*P+8}px">${t}</span>`;
  if(!still&&performance.now()-t0<60){const a=$('ov').lastElementChild;a.animate([{opacity:0,transform:'translate(-50%,-10px)'},{opacity:1,transform:'translate(-50%,2px)',offset:.7},{opacity:1,transform:'translate(-50%,0)'}],{duration:240,delay:380,fill:'backwards',easing:'ease-out'});[...$('ov').children].slice(0,-1).forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:200}))}}
 // Short fade and rise for whatever just came on screen
 const enter=(els,gap=0,delay=0)=>{if(!still)[...els].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:240,delay:delay+Math.min(i,9)*gap,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'}))};
@@ -430,10 +452,10 @@ let seen='';
 function show(){if(atlas?.on())return;const p=S&&!S.end,e=S?.end,at=S?(e?'end':'q'+S.i):'home',fresh=at!==seen;if(fresh&&seen)old=true;const was=seen;seen=at;$('start').hidden=!!S;$('poster').hidden=!!S;$('turn').hidden=!p;$('q').hidden=!p;$('end').hidden=!e;
  document.body.classList.toggle('done',!!e);$('sc').classList.toggle('aim',!!p&&!lit);$('nm').className=p&&S.n==null?'wrap':'';$('nm').textContent=p?topic().replace('round ','#'):'';document.body.classList.toggle('lit',!!p&&lit);
  document.body.classList.toggle('play',!!p);if(p){modes();const q=Q(S.qs[S.i]);$('qc').textContent=`Question ${S.i+1} of ${N}: ${q.cat}`;$('qt').textContent=q.t;$('qt').className=q.t.length>58?'long':'';$('play').classList.toggle('off',lit);$('res').classList.toggle('off',!lit);
-  $('fleet').innerHTML=S.qs.map((_,i)=>`<i class="${S.res[i]?S.res[i].h?'hit':'no':i===S.i?'on':''}"></i>`).join('');$('fleet').setAttribute('aria-label',`${S.res.filter(x=>x.h).length} right, ${S.res.filter(x=>!x.h).length} missed, ${N-S.res.length} to go`);
+  $('fleet').innerHTML=S.qs.map((_,i)=>`<i class="${S.res[i]?S.res[i].h?'hit':S.res[i].k?'near':'no':i===S.i?'on':''}"></i>`).join('');$('fleet').setAttribute('aria-label',`${S.res.filter(x=>x.h).length} right, ${S.res.filter(x=>!x.h).length} missed, ${N-S.res.length} to go`);
   if(lit){const r=S.res[S.i],d=Math.round((q.a-(q.lo+r.c*(q.hi-q.lo)))),[a,b]=range(q,r.c,r.w);
- $('res').classList.toggle('bad',!r.h);$('rh').textContent=r.h&&r.x?`${r.g===q.a?'Exactly':'Close enough'}: +${r.b} oil, +${XPTS} pts`:r.h?`${r.w<=8?'Spot on':'Right'}: +${r.b||0} oil`:`Missed: it was ${val(q.a,q)}`;
-   const off=r.x?Math.abs(r.g-q.a):q.a<a?a-q.a:q.a-b;$('rf').textContent=(r.h?'':`${r.x?'You were':'Your range was'} ${q.u===''||q.u==='years'?off+(off===1?' year':' years'):fmt(off,q)}${q.u===''||q.u==='years'?'':q.u==='K'?'':un(q)} off. `)+q.f;
+ $('res').classList.toggle('bad',!r.h&&!r.k);$('res').classList.toggle('near',!!r.k);$('rh').textContent=r.h&&r.x?`${r.g===q.a?'Exactly':'Close enough'}: +${r.b} oil, +${XPTS} pts`:r.h?`${r.w<=8?'Spot on':'Right'}: +${r.b||0} oil`:r.k?`So close! +${r.b} oil back`:`Missed: it was ${val(q.a,q)}`;
+   const off=r.x?Math.abs(r.g-q.a):q.a<a?a-q.a:q.a-b;$('rf').textContent=(r.h?'':`${r.k?`It was ${val(q.a,q)}. `:''}${r.x?'You were':'Your range was'} ${q.u===''||q.u==='years'?off+(off===1?' year':' years'):fmt(off,q)}${q.u===''||q.u==='years'?'':q.u==='K'?'':un(q)} off. `)+q.f;
    $('nx').textContent=S.i===N-1?'See result':'Next question'}}
  if(!S){let A={};try{A=JSON.parse(localStorage.getItem('strijklicht-atlas')||'{}').p||{}}catch{}const al=Object.values(A).filter(v=>v?.[0]>0),du=al.filter(v=>v[1]<=now()).length;$('atN').textContent=du?`${du} to review`:al.length?`${al.length} lit`:'Maps, flags';const n=now(),d=db.days[n],cu=db.cur;$('bDay').textContent=cu&&cu.n===n?`Continue daily round: question ${cu.res.length+1} of ${N}`:d?`Today: ${d.res.filter(r=>r.h).length} of ${N} right`:`Play the daily round`;$('when').textContent=d?`Next daily round in ${wait()}`:'Seven mixed questions, one try a day';$('then').textContent=d?'Daily done? Keep going':'Done with the daily?'}
  if(e)ending();if(S)cats(false);trail();draw();
@@ -443,25 +465,30 @@ function finale(){fanfare(S.res.filter(r=>r.h).length);enter($('end').children,7
 function begin(n,qs,k){if(n!=null&&db.days[n])S={n,qs:db.days[n].qs||night(n),res:db.days[n].res,i:N-1,end:true};
  else if(n!=null&&db.cur?.n===n){S={...db.cur,i:db.cur.res.length}}
  else S={n,qs:qs||night(n).map(live),res:[],i:0,k};
- lit=false;xm=false;typed='';$('go').disabled=false;c=.5;w=14;seen=seen&&'x';$('hint').hidden=hist().length>1;document.querySelectorAll('dialog[open]').forEach(d=>d.close());show()}
-function fire(){if(!S||S.end||lit)return;const q=Q(S.qs[S.i]),[a,b]=range(q,c,w),v=xm?guess(q):0;if(xm&&(v==null||v<q.lo||v>q.hi))return;
- const h=xm?Math.abs(v-q.a)<=slack(q):q.a>=a&&q.a<=b;if(xm){c=(v-q.lo)/(q.hi-q.lo);w=1.6}
- S.res.push({s:[q.lo,q.hi],...(xm?{c,w:MIN,h,b:h?XOIL:0,x:1,g:v}:{c,w,h,b:h?bonus(w):0})});db.hist.push([S.qs[S.i][0],xm?0:w,h?1:0]);const id=S.qs[S.i].join('-');db.seen[id]=(db.seen[id]||0)+1;db.last[id]=Date.now();
- if(S.n!=null){if(S.res.length===N){db.days[S.n]={qs:S.qs,res:S.res,on:S.n===now()};if(db.cur?.n===S.n)db.cur=null}else db.cur={n:S.n,qs:S.qs,res:S.res}}
- const was=Number($('to').textContent);save();push();lit=true;t0=performance.now();mood=h?'cheer':'sad';chime(h,h&&(xm||w<=8));show();count(was,left());$('nx').focus({preventScroll:true})}
-function count(a,b){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now(),e=$('to'),me=S.res.length,f=t=>{if(!lit||S?.res.length!==me)return;const p=Math.min(1,(t-t0)/400);e.textContent=Math.round(a+(b-a)*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ lit=false;xm=moved=false;typed='';$('go').disabled=false;c=.5;w=14;seen=seen&&'x';$('hint').hidden=hist().length>1;document.querySelectorAll('dialog[open]').forEach(d=>d.close());show()}
+const keep=()=>{db.cur={n:S.n,qs:S.qs,res:S.res,...(S.hint?{hint:S.hint}:{})}};
+// The half that stays is the same for everyone and says nothing about where in it the answer is
+function hint(){if(!canHint())return;const q=Q(S.qs[S.i]),p=(q.a-q.lo)/(q.hi-q.lo),[k,i]=S.qs[S.i],z=Math.max(0,p-.47),y=Math.min(.5,p-.03);
+ const was=left();S.hint=[S.i,Math.round((z+rng(k*1009+i*7+3)()*(y-z))*100)/100];const[L,Z]=lim();if(c-w/200<L||c+w/200>Z){c=L+.25;moved=false}typed='';
+ if(S.n!=null){keep();save()}notes([[660,0,.08,.07],[880,.08,.08,.07],[1175,.16,.2,.07]]);lab='';modes();draw();count(was,left(),S.res.length)}
+function fire(){if(!S||S.end||lit)return;const q=Q(S.qs[S.i]),[a,b]=range(q,c,w),v=xm?guess(q):0;const[lo,hi]=ends(q);if(xm?v==null||v<lo||v>hi:hinted()&&!moved)return;
+ const h=xm?Math.abs(v-q.a)<=slack(q):q.a>=a&&q.a<=b;const near=!h&&(xm||moved)&&(xm?Math.abs(v-q.a):q.a<a?a-q.a:q.a-b)<=NEAR*(q.hi-q.lo);if(xm){c=(v-q.lo)/(q.hi-q.lo);w=1.6}
+ S.res.push({s:[q.lo,q.hi],...(xm?{c,w:MIN,h,b:h?XOIL:near?MIN/2:0,x:1,g:v}:{c,w,h,b:h?bonus(w):near?Math.floor(w/2):0}),...(near?{k:1}:{}),...(hinted()?{t:HINT}:{})});db.hist.push([S.qs[S.i][0],xm?0:w,h?1:0]);const id=S.qs[S.i].join('-');db.seen[id]=(db.seen[id]||0)+1;db.last[id]=Date.now();
+ if(S.n!=null){if(S.res.length===N){db.days[S.n]={qs:S.qs,res:S.res,on:S.n===now()};if(db.cur?.n===S.n)db.cur=null}else keep()}
+ const was=Number($('to').textContent);save();push();lit=true;t0=performance.now();mood=h?'cheer':near?'idle':'sad';chime(h||(near&&2),h&&(xm||w<=8));show();count(was,left());$('nx').focus({preventScroll:true})}
+function count(a,b,me=S.res.length){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now(),e=$('to'),f=t=>{if(S?.res.length!==me)return;const p=Math.min(1,(t-t0)/400);e.textContent=Math.round(a+(b-a)*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function next(){if(!lit||performance.now()-t0<450)return; // a double tap must not skip the answer
- lit=false;xm=false;typed='';if(S.i===N-1)S.end=true;else{S.i++;c=.5;w=Math.min(14,maxW())}show();if(!S.end)$('band').focus({preventScroll:true})}
+ lit=false;xm=false;typed='';if(S.i===N-1)S.end=true;else{S.i++;c=.5;w=Math.min(14,maxW());moved=false}show();if(!S.end)$('band').focus({preventScroll:true})}
 const streaks=()=>{const n=now(),on=i=>db.days[i]?.on;let cur=0,best=0,run=0;for(let i=on(n)?n:n-1;on(i);i--)cur++;for(let i=1;i<=n;i++){run=on(i)?run+1:0;best=Math.max(best,run)}return[cur,best]};
 const clock=()=>{const d=new Date,s=Math.max(0,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/1000));return[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')};
 function ending(){const h=S.res.filter(r=>r.h).length,o=left(),D=Object.values(db.days).map(d=>score(d.res)),[cu,be]=streaks();
  $('end').innerHTML=`<div class="paper top"><h2>${topic().replace('round ','#')}</h2><div class="pts"><b>${score(S.res)}</b>pts</div><p>${h} of ${N} right, ${o} oil left</p><p>Rank: <strong>${RANK[h]}</strong></p>
  ${S.n!=null?`<div class="dots"></div><p><strong>${cu}-day streak</strong> Longest: ${be}</p><div class="stats" style="margin-top:12px"><div>Played<b>${D.length}</b></div><div>Best<b>${Math.max(...D)}</b></div><div>Average<b>${Math.round(D.reduce((a,b)=>a+b,0)/D.length)}</b></div></div><div class="dots"></div><p>Next round in <b id="ck">${clock()}</b></p>`:''}</div>
  ${S.n===now()&&cloud.on!==false?'<h3 class="cap">Today\'s players</h3><div class="paper board" data-w="1"></div>':''}
- <h3 class="cap">Your answers</h3><div class="paper">${S.qs.map((x,i)=>{const r=S.res[i],q=Q(x,r);return`<div class="row ${r.h?'':'miss'}">${ico(r.h?'yes':'no')}<span>${q.t}</span><strong>${val(q.a,q)}<br><em>${r.h?`${r.x?'Exact ':''}+${r.b||0} oil`:'Missed'}</em></strong><div class="bar rule" role="img" aria-label="Range of ${r.w} litres, ${r.h?'right':'missed'}"><i style="left:${r.c*100-(r.x?1:r.w/2)}%;width:${r.x?2:r.w}%"></i><b style="left:${(q.a-q.lo)/(q.hi-q.lo)*100}%"></b></div></div>`}).join('')}</div>
+ <h3 class="cap">Your answers</h3><div class="paper">${S.qs.map((x,i)=>{const r=S.res[i],q=Q(x,r);return`<div class="row ${r.h?'':r.k?'near':'miss'}">${ico(r.h?'yes':'no')}<span>${q.t}</span><strong>${val(q.a,q)}<br><em>${r.h?`${r.x?'Exact ':''}+${r.b||0} oil`:r.k?`So close, +${r.b} oil`:'Missed'}${r.t?`<br>Hint −${r.t}`:''}</em></strong><div class="bar rule" role="img" aria-label="Range of ${r.w} litres, ${r.h?'right':'missed'}"><i style="left:${r.c*100-(r.x?1:r.w/2)}%;width:${r.x?2:r.w}%"></i><b style="left:${(q.a-q.lo)/(q.hi-q.lo)*100}%"></b></div></div>`}).join('')}</div>
  <div class="acts"><button class="main" id="cp">Copy result</button><button id="again">${S.n!=null?'Play a topic':`More ${CATS[S.k]}`}</button>${S.n==null?'<button id="oth">All topics</button>':''}</div>`;
  scrollTo(0,0);paintBoards();if(S.n===now())push().then(loadScores);
- $('cp').onclick=async()=>{const t=`Lumbly, ${topic()}\n${S.res.map(r=>r.h?r.x?'🎯':'🚢':'🌊').join('')}\n${h}/${N} right, ${score(S.res)} points, ${o} litres left`;
+ $('cp').onclick=async()=>{const t=`Lumbly, ${topic()}\n${S.res.map(r=>r.h?r.x?'🎯':'🚢':r.k?'🛟':'🌊').join('')}\n${h}/${N} right, ${score(S.res)} points, ${o} litres left`;
   try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied'}catch{$('cp').textContent='Copying is blocked here'}};
  $('again').onclick=()=>S.n==null?free(S.k):pick();if($('oth'))$('oth').onclick=pick}
 // A round on one topic (k), as often as you like. Questions you have seen least come first, then those
@@ -488,10 +515,11 @@ const RIGHT=[[523,0,.12],[659,.09,.12],[784,.18,.12],[1047,.27,.4],[262,.27,.4,.
 function snd(h,top){notes(h?top?[...RIGHT,[1319,.38,.12,.09],[1568,.46,.12,.09],[2093,.54,.5,.09]]:RIGHT:WRONG)}
 const later=(L,s)=>L.map(([f,d,...x])=>[f,d+s,...x]);
 // The lamp swings on first, then the answer comes up out of the fog
-const chime=(h,top)=>notes([[110,0,.22,.2,'triangle',440],...later(h?top?[...RIGHT,[1319,.38,.12,.09],[1568,.46,.12,.09],[2093,.54,.5,.09]]:RIGHT:WRONG,.24)]);
+const CLOSE=[[523,0,.12],[494,.12,.12],[440,.24,.35],[220,.24,.35,.16,'triangle']];
+const chime=(h,top)=>notes([[110,0,.22,.2,'triangle',440],...later(h===2?CLOSE:h?top?[...RIGHT,[1319,.38,.12,.09],[1568,.46,.12,.09],[2093,.54,.5,.09]]:RIGHT:WRONG,.24)]);
 const fanfare=k=>notes(k>3?[[392,0,.13],[523,.12,.13],[659,.24,.13],[784,.36,.24],[659,.6,.13],[784,.72,.6],[1047,.72,.6,.08],[131,.36,.3,.2,'triangle'],[262,.72,.6,.2,'triangle']]:[[392,0,.16],[349,.16,.16],[330,.32,.16],[262,.48,.6],[131,.48,.6,.2,'triangle']]);
 // A soft click for every button, except the ones that already make a sound
-document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.closest('#go,#bSnd,#pad,#qz-name,#qz-ok,#qz-in,#fl,#dk-mode'))notes([[660,0,.05,.05],[880,.04,.06,.05]])},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.closest('#go,#bSnd,#mH,#pad,#qz-name,#qz-ok,#qz-in,#fl,#dk-mode'))notes([[660,0,.05,.05],[880,.04,.06,.05]])},true);
 const sl=()=>{$('bSnd').innerHTML=ico(db.snd?'snd':'mute');$('bSnd').setAttribute('aria-pressed',!!db.snd)};sl();$('home').innerHTML=ico('back');$('bCat').lastElementChild.insertAdjacentHTML('beforeend',ico('down'));$('bLog').innerHTML=ico('book');$('bTop').innerHTML=ico('top');$('bHelp').innerHTML=ico('help');
 $('bSnd').onclick=()=>{db.snd=!db.snd;save();sl();snd(1)};
 // The Atlas comes with about 1 MB of maps and flags, so it loads when someone opens it
@@ -520,7 +548,7 @@ for(const i of['sc','trk']){$(i).onpointermove=e=>{if(drag&&!lit)part(drag,at(e)
 $('trk').onkeydown=e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key],k=e.target.id;if(e.key==='Enter'&&!lit){e.preventDefault();return fire()}if(!d||lit)return;e.preventDefault();const q=Q(S.qs[S.i]);
  part(k,k==='ha'?c-w/200+d*.01:k==='hb'?c+w/200+d*.01:c+d*Math.max(1/(q.hi-q.lo),.002))};
 $('pad').innerHTML=['1','2','3','4','5','Del','6','7','8','9','0','Clear'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
-$('pad').onclick=e=>{const k=e.target.dataset?.k;if(k)press(k)};$('mR').onclick=()=>mode(false);$('mX').onclick=()=>mode(true);
+$('pad').onclick=e=>{const k=e.target.dataset?.k;if(k)press(k)};$('mR').onclick=()=>mode(false);$('mX').onclick=()=>mode(true);$('mH').onclick=hint;
 document.addEventListener('keydown',e=>{if(!xm||lit||!S||S.end||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest?.('header,#modes'))return;
  if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('Del');else if(e.key==='Enter')fire();else return;e.preventDefault()});
 // Page left open past midnight: offer the new day's round
