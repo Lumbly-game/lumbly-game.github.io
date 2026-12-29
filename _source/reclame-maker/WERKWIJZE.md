@@ -42,3 +42,8 @@ Op verzoek van de gebruiker ("Doe wel maar elke dag hoor", 29 december) komt op 
 
 ## Bezoekers tellen
 Sinds 29 december (middag) telt GoatCounter bezoeken en gestarte/afgemaakte rondes. De links in de bio's zijn /?ref=tiktok en /?ref=instagram. Alleen de gebruiker kan de cijfers zien (lumbly.goatcounter.com). Stuurt de gebruiker een screenshot, neem dan mee welke video's spelers opleveren, niet alleen weergaven. Getypte adressen uit een bijschrift hebben geen ref.
+
+## Al klaar (29 december, 's avonds, op verzoek van de gebruiker)
+30 en 31 december zijn helemaal voorbereid: 1230-1-duel, 1230-2-kaart, 1230-3-getal, slideshow 1230, 1231-1-kaart, 1231-2-vlag, 1231-3-getal, slideshow 1231. Dus op 29 en 30 december 's avonds NIETS nieuws maken, alleen plaatsen, cijfers bekijken en een kort overzicht sturen. Op 31 december 's avonds 1 januari maken.
+"What year is this?" is een serie: de open vraag krijgt de volgende dag het antwoord (Titanic -> maan -> Everest -> Pompeii; 1 januari begint dus met Pompeii, 79 na Chr.).
+Titels bij kaart en vlag op een regel houden, anders lopen ze over het voortgangsbalkje.

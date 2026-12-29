@@ -1,0 +1,41 @@
+{
+ "waarom": "De top van Everest is meteen duidelijk; antwoord op gisteren, en Pompeii blijft open.",
+ "mode": "numbers",
+ "speed": 1.06,
+ "title": "Drag to <em>guess</em>",
+ "hook": "They just reached the top of Everest. What year is it?",
+ "sceneLen": 3.2,
+ "hold": 2.6,
+ "size": 46,
+ "titleEnd": "What year<br>is this?",
+ "q": [
+  {
+   "c": [
+    4,
+    64
+   ],
+   "scene": "everest",
+   "title": "What year<br><em>is this?</em>",
+   "after": "It was <em>1953!</em>",
+   "guess": 1951,
+   "w": 10,
+   "think": 2.8,
+   "say": "Nineteen fifty-three!"
+  },
+  {
+   "c": [
+    3,
+    9
+   ],
+   "scene": "pompeii",
+   "title": "",
+   "say": "Vesuvius buries Pompeii. Comment the year!"
+  }
+ ],
+ "end": {
+  "tag": "The number guessing game",
+  "ask": "What's your guess?",
+  "say": "Play it free."
+ },
+ "caption": "First on top of Everest 🏔️ Did you get the year? Now try Pompeii. Comment your guess 👇 Play free: lumbly-game.github.io #trivia #quiz #history #everest #guesstheyear"
+}

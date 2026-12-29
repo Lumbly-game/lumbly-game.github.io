@@ -1,0 +1,41 @@
+{
+ "waarom": "Iedereen herkent de maanlanding; het is het antwoord op de open vraag van gisteren.",
+ "mode": "numbers",
+ "speed": 1.06,
+ "title": "Drag to <em>guess</em>",
+ "hook": "People are walking on the Moon. What year is it?",
+ "sceneLen": 3.2,
+ "hold": 2.6,
+ "size": 46,
+ "titleEnd": "What year<br>is this?",
+ "q": [
+  {
+   "c": [
+    2,
+    21
+   ],
+   "scene": "moon",
+   "title": "What year<br><em>is this?</em>",
+   "after": "It was <em>1969!</em>",
+   "guess": 1968,
+   "w": 9,
+   "think": 2.8,
+   "say": "Nineteen sixty-nine!"
+  },
+  {
+   "c": [
+    4,
+    64
+   ],
+   "scene": "everest",
+   "title": "",
+   "say": "The first climbers on top of Everest. Comment the year!"
+  }
+ ],
+ "end": {
+  "tag": "The number guessing game",
+  "ask": "What's your guess?",
+  "say": "Play it free."
+ },
+ "caption": "First steps on the Moon 🌕 Did you get the year? Now try Everest. Comment your guess, the answer comes tomorrow 👇 Play free: lumbly-game.github.io #trivia #quiz #history #moonlanding #guesstheyear"
+}

@@ -1,0 +1,86 @@
+{
+ "kind": "text",
+ "cover": {
+  "title": "Which came first?",
+  "size": 60,
+  "sub": "5 rounds. Number 1 is a trap",
+  "pair": [
+   "The Titanic sinks",
+   "Coca-Cola"
+  ],
+  "foot": "A or B?"
+ },
+ "q": [
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "The Titanic sinks",
+    "Coca-Cola is invented"
+   ],
+   "year": [
+    1912,
+    1886
+   ],
+   "a": 1,
+   "why": "Coca-Cola. Titanic: 1912"
+  },
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "Netflix is founded",
+    "First video on YouTube"
+   ],
+   "year": [
+    1997,
+    2005
+   ],
+   "a": 0,
+   "why": "Netflix. YouTube: 2005"
+  },
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "First walk on the Moon",
+    "First Pizza Hut opens"
+   ],
+   "year": [
+    1969,
+    1958
+   ],
+   "a": 1,
+   "why": "Pizza Hut. The Moon: 1969"
+  },
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "Mona Lisa is stolen",
+    "King Tut's tomb is found"
+   ],
+   "year": [
+    1911,
+    1922
+   ],
+   "a": 0,
+   "why": "Mona Lisa. The tomb: 1922"
+  },
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "Game Boy goes on sale",
+    "Happy Meal goes across the US"
+   ],
+   "year": [
+    1989,
+    1979
+   ],
+   "a": 1,
+   "why": "Happy Meal. Game Boy: 1989"
+  }
+ ],
+ "end": {
+  "title": "How many did you get?",
+  "sub": "Comment your score",
+  "tag": "Guess the year in the game"
+ },
+ "caption": "Coca-Cola or the Titanic: which came first? 🚢🥤 5 rounds, comment your score 👇 Save this one and test a friend. More like this in the game, free, link in bio #trivia #quiz #history #guesstheyear #funfacts"
+}

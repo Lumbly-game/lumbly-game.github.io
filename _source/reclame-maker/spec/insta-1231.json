@@ -1,0 +1,66 @@
+{
+ "kind": "shape",
+ "cover": {
+  "title": "Country shapes",
+  "size": 66,
+  "sub": "5 rounds, no names, no borders",
+  "pair": [
+   "ITA",
+   "GRC"
+  ],
+  "foot": "Can you still tell?"
+ },
+ "q": [
+  {
+   "ask": "Which one is Norway?",
+   "pair": [
+    "SWE",
+    "NOR"
+   ],
+   "a": 1,
+   "why": "Norway is wide at the top"
+  },
+  {
+   "ask": "Which one is Croatia?",
+   "pair": [
+    "HRV",
+    "BIH"
+   ],
+   "a": 0,
+   "why": "Croatia bends like a boomerang"
+  },
+  {
+   "ask": "Which one is Vietnam?",
+   "pair": [
+    "LAO",
+    "VNM"
+   ],
+   "a": 1,
+   "why": "Vietnam is shaped like an S"
+  },
+  {
+   "ask": "Which one is Austria?",
+   "pair": [
+    "AUT",
+    "CZE"
+   ],
+   "a": 0,
+   "why": "Austria has a long arm west"
+  },
+  {
+   "ask": "Which one is Somalia?",
+   "pair": [
+    "KEN",
+    "SOM"
+   ],
+   "a": 1,
+   "why": "Somalia looks like a 7"
+  }
+ ],
+ "end": {
+  "title": "How many did you get?",
+  "sub": "Comment your score",
+  "tag": "Learn the whole map"
+ },
+ "caption": "Do you know countries by shape alone? 🗺️ 5 rounds, comment your score 👇 Save this one and test a friend. The whole world map is in the game, free, link in bio #geography #mapquiz #countries #quiz #trivia"
+}

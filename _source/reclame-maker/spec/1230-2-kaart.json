@@ -1,0 +1,58 @@
+{
+ "waarom": "De kaartvorm loopt het best (7 s gemiddeld); een bekende vorm eerst, dan een instinker.",
+ "mode": "atlas",
+ "deck": "c-w",
+ "speed": 1.06,
+ "hold": 1.7,
+ "title": "Can you name <em>all 4?</em>",
+ "hook": "Can you name all four countries?",
+ "q": [
+  {
+   "i": "c.TUR",
+   "o": [
+    "c.IRN",
+    "c.GRC",
+    "c.EGY"
+   ],
+   "think": 2.6,
+   "say": "Turkey!"
+  },
+  {
+   "i": "c.MDG",
+   "o": [
+    "c.MOZ",
+    "c.LKA",
+    "c.PHL"
+   ],
+   "think": 2.6,
+   "say": "Madagascar!"
+  },
+  {
+   "i": "c.CHE",
+   "o": [
+    "c.AUT",
+    "c.SVN",
+    "c.BEL"
+   ],
+   "think": 2.6,
+   "say": "Not Austria. Switzerland!",
+   "pick": "c.AUT"
+  },
+  {
+   "i": "c.KGZ",
+   "o": [
+    "c.TJK",
+    "c.UZB",
+    "c.AFG"
+   ],
+   "think": 2.6,
+   "say": "And number four? Tell me in the comments."
+  }
+ ],
+ "end": {
+  "tag": "Learn the whole map",
+  "ask": "What was number 4?",
+  "say": "Learn the whole map, free."
+ },
+ "caption": "Did number 3 fool you? 🌍 And what's number 4? 👇 Play free: lumbly-game.github.io #geography #mapquiz #worldmap #quiz #trivia"
+}

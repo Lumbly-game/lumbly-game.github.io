@@ -1,0 +1,58 @@
+{
+ "waarom": "Slowakije en Slovenie haalt bijna iedereen door elkaar; de kijkers komen vooral uit NL en BE.",
+ "mode": "atlas",
+ "deck": "c-eu",
+ "speed": 1.06,
+ "hold": 1.7,
+ "title": "Name <em>all 4</em>",
+ "hook": "How well do you know Europe?",
+ "q": [
+  {
+   "i": "c.IRL",
+   "o": [
+    "c.GBR",
+    "c.ISL",
+    "c.DNK"
+   ],
+   "think": 2.6,
+   "say": "Ireland!"
+  },
+  {
+   "i": "c.HUN",
+   "o": [
+    "c.AUT",
+    "c.ROU",
+    "c.CZE"
+   ],
+   "think": 2.6,
+   "say": "Hungary!"
+  },
+  {
+   "i": "c.SVK",
+   "o": [
+    "c.SVN",
+    "c.CZE",
+    "c.LVA"
+   ],
+   "think": 2.6,
+   "say": "Not Slovenia. Slovakia!",
+   "pick": "c.SVN"
+  },
+  {
+   "i": "c.MKD",
+   "o": [
+    "c.ALB",
+    "c.MNE",
+    "c.UNK"
+   ],
+   "think": 2.6,
+   "say": "And number four? Tell me in the comments."
+  }
+ ],
+ "end": {
+  "tag": "Learn all of Europe",
+  "ask": "What was number 4?",
+  "say": "Learn the whole map, free."
+ },
+ "caption": "Slovakia or Slovenia? 🇪🇺 And what's number 4? 👇 Play free: lumbly-game.github.io #geography #europe #mapquiz #quiz #trivia"
+}
