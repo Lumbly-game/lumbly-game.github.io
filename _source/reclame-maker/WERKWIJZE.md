@@ -12,3 +12,16 @@ Drie video's per dag om 12:43, 18:43 en 21:43 (Nederlandse tijd). Namen: MMDD-<1
 Maken: spec/<naam>.json, dan ./maak.sh <naam>... en klaar/<naam>.png en het log bekijken, dan ./zet-online.sh <naam>...
 
 De uitlegvideo (uitleg.js, spec/uitleg.json, 29 december 09:00) is een extra video om vast te zetten. Hij telt niet mee voor de drie per dag en niet in de vergelijking.
+
+Instagram (@lumblygame) krijgt t/m 4 januari dezelfde video's op dezelfde tijden, als Reel, zonder AI-label.
+Zelfde caption, maar "Play free: lumbly-game.github.io" wordt "Play free, link in bio" (links in een bijschrift werken daar niet).
+Vergelijk de cijfers per platform apart.
+
+## Slideshows voor Instagram
+Op verzoek van de gebruiker ("Doe wel maar elke dag hoor", 29 december) komt op Instagram elke dag om 18:43 een slideshow IN PLAATS VAN de Reel, t/m 4 januari. TikTok krijgt om 18:43 gewoon de video.
+- Spec: spec/insta-<MMDD>.json (met caption). Maken: node insta.js <MMDD> -> klaar/insta/<MMDD>-1.jpg t/m -8.jpg (1080x1350). Bekijk alle slides, let op FOUT.
+- Online: ./zet-insta-online.sh <MMDD> -> https://lumbly-game.github.io/media/insta/<MMDD>-<n>.jpg
+- Opbouw: omslag, 5 vragen met A of B, antwoorden met korte uitleg, slot met "Comment your score". Bij vlaggen moeten de twee ook als pixelvlag echt te onderscheiden zijn.
+- Wissel onderwerpen af: 29 vlaggen (klaar), 30 "Which came first?" (jaartallen uit questions.js, ruim uit elkaar), 31 landen aan hun vorm, daarna kiezen op cijfers. Alleen feiten uit het spel of die zeker kloppen.
+- Voor een nieuw soort vraag insta.js uitbreiden, zelfde stijl.
+- Vergelijk met de Reels op bereik, bewaard, gedeeld en reacties.

@@ -1,0 +1,9 @@
+{"cover":{"title":"Flag twins","sub":"5 pairs almost everyone mixes up","pair":["TCD","ROU"],"foot":"Can you tell them apart?"},
+"q":[
+{"ask":"Which one is Poland?","pair":["IDN","POL"],"a":1,"why":"Poland has white on top"},
+{"ask":"Which one is Ireland?","pair":["IRL","CIV"],"a":0,"why":"Ireland starts with green"},
+{"ask":"Which one is Luxembourg?","pair":["NLD","LUX"],"a":1,"why":"Luxembourg is lighter blue"},
+{"ask":"Which one is New Zealand?","pair":["NZL","AUS"],"a":0,"why":"New Zealand has red stars"},
+{"ask":"Which one is Chad?","pair":["ROU","TCD"],"a":1,"why":"Chad has the darker blue"}],
+"end":{"title":"How many did you get?","sub":"Comment your score","tag":"Learn all 197 flags"},
+"caption":"5 flag pairs almost everyone mixes up 🚩 How many did you get? Comment your score 👇 Save this one and test a friend. All 197 flags are in the game, free, link in bio #flagquiz #guesstheflag #geography #trivia #quiz"}
