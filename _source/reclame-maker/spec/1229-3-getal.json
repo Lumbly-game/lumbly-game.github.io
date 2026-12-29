@@ -1,0 +1,40 @@
+{
+ "waarom": "Iedereen herkent de zinkende Titanic meteen en wil weten of het eigen jaartal klopt.",
+ "mode": "numbers",
+ "title": "Drag to <em>guess</em>",
+ "hook": "The Titanic is sinking. What year is it?",
+ "sceneLen": 2.7,
+ "hold": 2.3,
+ "size": 46,
+ "titleEnd": "What year<br>is this?",
+ "q": [
+  {
+   "c": [
+    3,
+    20
+   ],
+   "scene": "titanic",
+   "title": "What year<br><em>is this?</em>",
+   "after": "It was <em>1912!</em>",
+   "guess": 1914,
+   "w": 8,
+   "think": 2.5,
+   "say": "Nineteen twelve!"
+  },
+  {
+   "c": [
+    2,
+    21
+   ],
+   "scene": "moon",
+   "title": "",
+   "say": "Now this one. Comment the year!"
+  }
+ ],
+ "end": {
+  "tag": "The number guessing game",
+  "ask": "What's your guess?",
+  "say": "Play it free."
+ },
+ "caption": "The Titanic is sinking. What year is it? 🚢 And the second one? Comment your guess 👇 Play free: lumbly-game.github.io #trivia #quiz #history #titanic #guesstheyear"
+}

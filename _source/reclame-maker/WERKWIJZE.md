@@ -3,11 +3,24 @@ Drie video's per dag om 12:43, 18:43 en 21:43 (Nederlandse tijd). Namen: MMDD-<1
 
 - Wissel af: elke dag minstens 1 getallenvideo en minstens 1 kaart- of vlaggenvideo. De derde is de vorm die het best loopt. Wissel ook van tijdvak, zodat vorm en tijd los van elkaar te vergelijken zijn.
 - Kaart: ook hoofdsteden (k-*), Amerikaanse staten (us), rivieren, eilanden enz. Zie ATLAS.decks in atlas-data.js.
-- Vorm: vraag en spel vanaf beeld 1, geen uitleg vooraf, 4 of 5 vragen, 1 bewuste misser, de laatste vraag blijft open voor de reacties. 14 tot 18 seconden. Stem am_michael.
+- Vorm (vanaf 29 december 's avonds): 9 tot 13 seconden. Eerst een beeld dat iedereen herkent, dan het echte spel met een vraag en het antwoord, dan een tweede beeld of vraag die open blijft voor de reacties. Stem am_michael.
+- Voorbeeld dat de gebruiker goedkeurde: 1229-3-getal (Titanic, "What year is this?"). Scenes staan in scene.js; in de spec: q.scene, q.title, q.after, sceneLen, hold.
 - Geen vraag, vlag of land opnieuw als hoofdvraag (zoek in spec/). Al gebruikt in eerdere video's: Jamaica, South Korea, Kenya, Sri Lanka, Kiribati, Brazil, Portugal, Ivory Coast, Slovenia, Seychelles (vlaggen); 3,8 1,0 0,10 2,5 (getallen).
 - Geen beweringen in titel of caption die we niet kunnen waarmaken ("99% fails" enz.). De feiten komen uit questions.js.
 - Vergelijk video's op dezelfde leeftijd: kijkt nog na 2 en 5 seconden, gemiddeld gekeken, reacties per 100 weergaven, weergaven via For You. Onder ongeveer 100 weergaven is een verschil toeval.
 - Verander per dag een ding tegelijk (titel, aantal vragen, moeilijkheid, tempo).
+
+## Eerst nadenken, voor elke video
+De gebruiker keurde "Map Drama" af ("snap de video überhaupt niet") en vroeg op 29 december: "denk voortaan even goed na voor elke video". Dus voor het maken eerst een zin in het veld "waarom" van de spec: waarom blijft iemand na 2 seconden kijken? Daarna alle punten langs. Is een antwoord nee, dan niet plaatsen maar iets anders maken.
+1. Snapt iemand die Lumbly niet kent hem binnen 1 seconde, ook zonder geluid?
+2. Gaat het over iets dat bijna iedereen kent? Geen grap of vraag waarvoor je iets moet weten.
+3. Zie je het echte spel, minstens een derde van de tijd, met schuiven of tikken en het antwoord?
+4. Zit er maar een idee in?
+5. Is er een makkelijke reden om te reageren?
+6. Verschilt het eerste beeld duidelijk van de vorige drie video's?
+7. Klopt elk feit, en past alle tekst in beeld? Bekijk het overzicht beeld voor beeld.
+Plaatsen gaat gewoon volgens het schema, zonder opnieuw om akkoord te vragen. Een heel nieuw soort video eerst aan de gebruiker laten zien.
+Klaar maar nog niet gebruikt: map reserve/ (vlag-a: vlaggenvideo van 29 december; mist-a: "One country is missing", toont het spel nog niet).
 
 Maken: spec/<naam>.json, dan ./maak.sh <naam>... en klaar/<naam>.png en het log bekijken, dan ./zet-online.sh <naam>...
 

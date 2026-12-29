@@ -1,0 +1,30 @@
+// Short map video: one country is gone, five seconds to see which. node kort.js <spec> <work dir> [proef t,t,..]
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');const G=path.join(__dirname,'../..'),[,,sp,W,only,at]=process.argv;
+const P=JSON.parse(fs.readFileSync(sp)),D=JSON.parse(fs.readFileSync(W+'/d.json')),fonts=[G+'/public/fonts','/home/user/lumbly-game.github.io/fonts'].find(d=>fs.existsSync(d+'/fonts.css'));
+const c0=Math.max(1,D.hook-1.5),tap=c0+5,TL={seg:[{n:'hook',t:.05},{n:'s0',t:tap+.1},{n:'end',t:tap+.1+D.s0+.25}],qs:[c0-.5],tap:[tap],ok:[true],out:99};TL.end=+(tap+.1+D.s0+.25+D.end+.9).toFixed(2);TL.c0=c0;fs.writeFileSync(W+'/time.json',JSON.stringify(TL));
+const html=`<!DOCTYPE html><meta charset="utf-8"><style>@import url("file://${fonts}/fonts.css");*{box-sizing:border-box}body{margin:0;width:360px;height:640px;overflow:hidden;background:#0a2634;color:#fff3d6;font-family:"Jersey 15";text-align:center;-webkit-font-smoothing:none}
+canvas{position:absolute;left:0;top:0;width:360px;height:640px;image-rendering:pixelated;transform-origin:0 0}
+.t{position:absolute;left:0;right:0;top:36px;font-size:50px;line-height:44px;text-shadow:0 4px 0 #05090d,4px 0 0 #05090d,-4px 0 0 #05090d,0 -4px 0 #05090d,4px 4px 0 #05090d,-4px 4px 0 #05090d,4px -4px 0 #05090d,-4px -4px 0 #05090d}.t b{color:#ffd65c;font-weight:400}
+#n{position:absolute;left:142px;top:440px;width:76px;height:76px;background:#ffd65c;color:#2a1720;font:40px/76px "Press Start 2P";padding-left:6px;box-shadow:0 -4px 0 #05090d,0 4px 0 #05090d,-4px 0 0 #05090d,4px 0 0 #05090d,inset 0 4px 0 #fff0ad,inset 0 -8px 0 #c9822e}
+#f{position:absolute;left:0;right:0;bottom:118px}#f span{display:inline-block;background:#05090d;padding:6px 14px 8px;font-size:26px;line-height:26px}#f .l{color:#ffd65c;font-size:21px;line-height:20px;margin-top:4px}</style>
+<canvas id="c" width="270" height="480"></canvas><div class="t" id="t"></div><div id="n"></div><div id="f"></div><script src="file://${G}/atlas-data.js"></script>`;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:3});let bad=0;p.on('pageerror',e=>{bad=1;console.log('FOUT',e.message)});fs.writeFileSync(W+'/g.html',html);await p.goto('file://'+path.resolve(W)+'/g.html');await p.evaluate(()=>document.fonts.ready);
+const info=await p.evaluate(({P,TL})=>{const w=270,h=480,[l0,l1,top]=P.box,R=Math.PI/180,k=w/((l1-l0)*R),Y=a=>Math.log(Math.tan(Math.PI/4+a*R/2)),y0=Y(top),TOP=30;
+ const build=skip=>{const ids=new Int16Array(w*h);let n=0,gone=0;const fill=(rings,id)=>{let c=0;const rows={};for(const r of rings){let a=0,b=0;const q=[];for(let i=0;i<r.length;i+=2){a+=r[i];b+=r[i+1];q.push([(a/100-l0)*R*k,TOP+(y0-Y(Math.max(-84,Math.min(84,b/100))))*k])}
+   for(let i=0;i<q.length;i++){let[A,B]=q[(i||q.length)-1],[C,E]=q[i];if(B===E)continue;if(B>E)[A,B,C,E]=[C,E,A,B];for(let y=Math.max(0,Math.ceil(B-.5));y+.5<E&&y<h;y++)(rows[y]??=[]).push(A+(y+.5-B)*(C-A)/(E-B))}}
+   for(const y in rows){const q=rows[y].sort((a,b)=>a-b);for(let i=0;i+1<q.length;i+=2)for(let x=Math.max(0,Math.ceil(q[i]-.5));x+.5<q[i+1]&&x<w;x++){ids[y*w+x]=id;c++}}return c};
+  for(const s in ATLAS.shapes)if(s.startsWith('c.')||s[0]==='_'){n++;if(s===P.gone){if(skip)continue;gone=n}fill(ATLAS.shapes[s],n)}
+  fill(ATLAS.shapes['~lakes']||[],0);return{ids,gone}};
+ const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const col={s1:'#0d2f3f',s2:'#0a2634',shore:'#1c5460',land:'#4f8268',edge:'#1d4039',rim:'#79ab84',y:'#ffd65c'};for(const i in col)col[i]=hex(col[i]);
+ const paint=({ids,gone})=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=y*w+x,v=ids[o],u=y?ids[o-w]:v,l=x?ids[o-1]:v,d=y<h-1?ids[o+w]:v,r=x<w-1?ids[o+1]:v;let q;
+   if(!v)q=u||l||d||r?col.shore:(x+y)%2&&((x>>3)+(y>>3))%2?col.s2:col.s1;else if(v===gone)q=(u&&u!==v)||(l&&l!==v)?col.edge:col.y;else q=!u||!l?col.rim:u!==v||l!==v?col.edge:col.land;im.data.set([...q,255],o*4)}g.putImageData(im,0,0);return c};
+ const F=build(false),A=paint(build(true)),B=paint(F);let sx=0,sy=0,c=0;F.ids.forEach((v,o)=>{if(v===F.gone){sx+=o%w;sy+=o/w|0;c++}});const cx=sx/c/w*360,cy=sy/c/h*640,g=document.getElementById('c').getContext('2d'),el=i=>document.getElementById(i),ease=x=>{x=Math.max(0,Math.min(1,x));return 1-(1-x)**3};
+ window.STEP=t=>{const tap=TL.tap[0],on=t>=tap,q=t-tap;g.drawImage(on&&(q>.9||(q*8|0)%2===0)?B:A,0,0);
+  const z=on?1+.7*ease(q/.6):1.12-.12*ease(t/.7),X=on?cx:180,Yy=on?cy:320,tx=X-X*z+(on?(180-X)*ease(q/.6):0),ty=Yy-Yy*z+(on?(310-Yy)*ease(q/.6):0);el('c').style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';
+  el('t').innerHTML=on?'It was<br><b>'+P.name+'</b>':P.title[0]+'<br><b>'+P.title[1]+'</b>';const s=t-TL.c0,m=Math.ceil(5-s);el('n').hidden=on;el('n').style.display=on?'none':'';el('n').textContent=Math.min(5,Math.max(1,m));const pop=s>0?Math.max(0,1-(s%1)/.18):0;el('n').style.transform='scale('+(1+.22*pop)+')';
+  el('f').innerHTML=on&&q>.7?'<span>'+P.ask+'</span><br><span class="l">LUMBLY, free map game</span>':''};return{pix:c,plek:[cx|0,cy|0]}},{P,TL});
+console.log('  WEG',P.name,JSON.stringify(info),'DUUR',TL.end);if(info.pix<40){console.log('FOUT te klein');bad=1}
+if(only){let i=0;for(const t of at.split(',')){await p.evaluate(t=>STEP(t),+t);await p.screenshot({path:`${W}/c${String(i++).padStart(2,'0')}.png`})}}
+else{const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',W+'/v.mp4'],{stdio:['pipe','inherit','inherit']});
+for(let i=0;i<Math.round(TL.end*30);i++){await p.evaluate(t=>STEP(t),i/30);const f=await p.screenshot({type:'jpeg',quality:94});if(!ff.stdin.write(f))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+await b.close();process.exit(bad)})();

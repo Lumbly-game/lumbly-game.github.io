@@ -6,7 +6,7 @@ const num=P.mode==='numbers',n=P.q.length;
 const TL={seg:[],qs:[],tap:[],ok:P.q.slice(0,-1).map(()=>true)};let t=0;
 TL.seg.push({n:'hook',t:.03});
 P.q.forEach((q,k)=>{TL.qs.push(t);let a=t;if(q.ask){const s=k?t+.12:D.hook+.13;TL.seg.push({n:'a'+k,t:s});a=s+D['a'+k]}
- if(k<n-1){const f=Math.max(t+(q.think||1.8),a+.35);TL.tap.push(f);const s=f+(num?.45:.12);TL.seg.push({n:'s'+k,t:s});t=Math.max(f+(num?1.5:.95),s+D['s'+k]+.15)}
+ if(k<n-1){const f=Math.max(t+(q.think||1.8)+(q.scene?P.sceneLen:0),a+.35);TL.tap.push(f);const s=f+(num?.45:.12);TL.seg.push({n:'s'+k,t:s});t=Math.max(f+(P.hold||(num?1.5:.95)),s+D['s'+k]+.15)}
  else{const s=Math.max(t+.25,a+.15);TL.seg.push({n:'s'+k,t:s});t=Math.max(s+D['s'+k]+.6,TL.qs[k]+2.4)}});
 TL.out=t;TL.seg.push({n:'end',t:t+.1});TL.end=Math.max(t+.1+D.end+.5,t+2);
 const rep=(s,a,b)=>{if(s.split(a).length!==2)throw Error('niet uniek: '+a);return s.replace(a,()=>b)};
@@ -28,6 +28,7 @@ ${num?'#app{padding-top:0!important}#q{padding-top:88px!important}':''}#play #rd
 fs.writeFileSync(W+'/g.html',src);
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:3});let bad=0;p.on('pageerror',e=>{bad++;console.log('  FOUT',e.message)});
 await p.goto('file://'+W+'/g.html');await p.waitForTimeout(400);
+await p.addScriptTag({path:__dirname+'/scene.js'});
 const info=await p.evaluate(async({P,TL,num})=>{for(const f of['8px "Press Start 2P"','20px "Jersey 15"','20px VT323'])await document.fonts.load(f,'A1');db.snd=false;db.hist.length=0;const L=[],last=P.q.length-1;
  if(num){const qs=P.q.map(q=>q.c);begin(null,[...qs,...Array(7-qs.length).fill([0,0])],qs[0][0]);seen='q0';key=lab='';draw();
   P.q.forEach((q,k)=>{const d=Q(q.c);q.z=k<last?(q.guess-d.lo)/(d.hi-d.lo):.5;q.w??=7;if(k<last){const g=range(d,q.z,q.w);TL.ok[k]=d.a>=g[0]&&d.a<=g[1]}L.push(d.t+' = '+d.a+' '+(k<last?(TL.ok[k]?'GOED':'FOUT')+' bij '+q.guess:'(open)'))})}
@@ -38,19 +39,19 @@ const info=await p.evaluate(async({P,TL,num})=>{for(const f of['8px "Press Start
  window.setTimeout=()=>0;
  const x=document.createElement('div');x.id='X';x.innerHTML='<div></div><canvas class="hand" width="11" height="13"></canvas>';document.querySelector('#app').append(x);const bx=x.firstChild;
  const hand=x.querySelector('.hand'),hg=hand.getContext('2d');['...KK......','..KWWK.....','..KWWK.....','..KWWKKK...','..KWWKWWKK.','..KWWKWWKWK','KKKWWWWWWWK','KWKWWWWWWWK','KWWWWWWWWWK','.KWWWWWWWWK','.KWWWWWWWK.','..KWWWWWWK.','..KKKKKKKK.'].forEach((l,j)=>[...l].forEach((ch,i)=>{if(ch!=='.'){hg.fillStyle=ch==='K'?'#05090d':'#fff3d6';hg.fillRect(i,j,1,1)}}));
- const app=document.querySelector('#app'),el=i=>document.getElementById(i),E=q=>q<=0?0:q>=1?1:q*q*(3-2*q),mix=(a,b,q)=>a+(b-a)*q,st=new WeakMap(),pos=(e,fx,fy)=>{const r=e.getBoundingClientRect(),o=app.getBoundingClientRect();return[r.left-o.left+r.width*fx,r.top-o.top+r.height*fy]};
+ let cs=null;if(P.q.some(q=>q.scene)){cs=document.createElement('canvas');cs.width=180;cs.height=320;cs.style.cssText='position:absolute;inset:0;width:360px;height:640px;image-rendering:pixelated';cs.g=cs.getContext('2d');x.prepend(cs)}const app=document.querySelector('#app'),el=i=>document.getElementById(i),E=q=>q<=0?0:q>=1?1:q*q*(3-2*q),mix=(a,b,q)=>a+(b-a)*q,st=new WeakMap(),pos=(e,fx,fy)=>{const r=e.getBoundingClientRect(),o=app.getBoundingClientRect();return[r.left-o.left+r.width*fx,r.top-o.top+r.height*fy]};
  let k=0,done=0,out=false,H=[0,0];
  const btn=()=>num?el('go'):[...document.querySelectorAll('#qz-name button')][OPT[P.q[k].i].indexOf(P.q[k].p)];
  window.STEP=t=>{VT=5000+t*1000;let h='',vis=false;
   while(k<last&&t>=TL.qs[k+1]){k++;if(num)next();else el('qz-go').click();document.activeElement?.blur()}
-  const f=TL.tap[k],s=TL.qs[k];
+  const f=TL.tap[k],s=TL.qs[k]+(P.q[k].scene&&k<last?P.sceneLen:0),SC=P.q[k].scene&&(k===last||t<s)&&t<TL.out;if(cs){cs.style.display=SC?'':'none';if(SC)SCENE(cs.g,P.q[k].scene,Math.max(0,t-TL.qs[k]))}
   if(num&&done===k&&k<last){const q=E((t-s-.25)/(f-.5-s-.25));if(t>s+.02||k===0){c=mix(.5,P.q[k].z,q);w=Math.round(mix(14,P.q[k].w,q));aim()}
    const g=E((t-(f-.45))/.33),T=pos(el('trk'),c,.6),B=pos(btn(),.72,.55);H=[mix(T[0],B[0],g),mix(T[1],B[1],g)];vis=t>s+.2}
   if(!num&&done===k&&k<last){const q=E((t-(f-.65))/.5),B=pos(btn(),.72,.55);H=[mix(300,B[0],q),mix(690,B[1],q)];vis=t>f-.65}
   if(done===k&&k<last){btn().style.filter=t>f-.1?'brightness(.75)':'';if(t>=f){btn().style.filter='';if(num)fire();else btn().click();done++;document.activeElement?.blur()}}
   if(k<last&&t>=f&&t<f+.4)vis=true;
   hand.style.display=vis&&t<TL.out?'':'none';hand.style.left=H[0]+'px';hand.style.top=H[1]+'px';hand.style.transform=TL.tap.some(f=>t>f-.1&&t<f+.08)?'scale(.82)':'';
-  if(t<TL.out)h='<div class="sh" style="top:30px;font-size:'+(P.size||42)+'px;line-height:42px">'+(k===last?'<em>'+(P.titleEnd||'Last one: comment it!')+'</em>':P.title)+'</div>';
+  if(t<TL.out)h='<div class="sh" style="top:30px;font-size:'+(P.size||42)+'px;line-height:42px">'+(k===last?'<em>'+(P.titleEnd||'Last one: comment it!')+'</em>':SC?P.q[k].title:P.q[k].after&&t>f+.45?P.q[k].after:P.title)+'</div>';
   else{const V=num?null:['fl','map'].map(el).find(e=>!e.hidden&&e.offsetHeight),y0=num?210:pos(V,0,0)[1],y1=num?300:pos(V,0,1)[1],Z=P.end;
    h=(num?'<div style="top:0;bottom:0;background:#0a151c"></div><div class="sh" style="top:190px;font-size:36px;line-height:38px;padding:0 14px">'+Q(P.q[last].c).t.replace(/(\S+-\S+)/g,'<span style="white-space:nowrap">$1</span>')+'</div>':'<div style="top:0;height:'+y0+'px;background:#0a151c"></div><div style="top:'+y1+'px;bottom:0;background:#0a151c"></div>')+'<div class="logo" style="top:44px">LUMBLY</div><div class="sh" style="top:106px;font-size:29px;line-height:30px">'+Z.tag+'</div><div class="sh" style="top:'+(y1+14)+'px;font-size:36px;line-height:36px;color:#ffd65c">'+Z.ask+'</div><div class="lk" style="top:'+(y1+66)+'px"><span>lumbly-game.github.io</span></div><div class="sh" style="top:'+(y1+112)+'px;font-size:24px;line-height:26px;color:#cfe8dc">Free, no account</div>'}
   if(bx.i0!==h){bx.innerHTML=h;bx.i0=h}
