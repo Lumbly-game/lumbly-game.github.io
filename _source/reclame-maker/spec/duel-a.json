@@ -1,0 +1,130 @@
+{
+ "waarom": "Iedereen herkent een chatje waarin je te zelfverzekerd 'easy' zegt en wil weten hoe dat afloopt. De iPhone-vraag denkt bijna iedereen te weten, dus een fout antwoord lokt reacties uit.",
+ "mode": "duel",
+ "hook": "My friend got five out of seven. I said: easy.",
+ "chat": "Best friend",
+ "title": "My friend got 5 of 7.<br>I said <em>easy.</em>",
+ "round": [
+  [
+   9,
+   16
+  ],
+  [
+   9,
+   63
+  ],
+  [
+   9,
+   9
+  ],
+  [
+   9,
+   50
+  ],
+  [
+   9,
+   15
+  ],
+  [
+   9,
+   52
+  ],
+  [
+   9,
+   0
+  ]
+ ],
+ "friend": [
+  [
+   2006,
+   12
+  ],
+  [
+   2010,
+   12
+  ],
+  [
+   1942,
+   14
+  ],
+  [
+   2001,
+   12
+  ],
+  [
+   1985,
+   8
+  ],
+  [
+   2013,
+   14
+  ],
+  [
+   2008,
+   14
+  ]
+ ],
+ "me": [
+  [
+   2005,
+   7
+  ],
+  [
+   2011,
+   8
+  ],
+  [
+   1970,
+   8
+  ],
+  [
+   2004,
+   8
+  ],
+  [
+   1980,
+   10
+  ],
+  [
+   2010,
+   9
+  ],
+  [
+   2012,
+   14
+  ]
+ ],
+ "last": "I have 4 right.<br><em>I need this one!</em>",
+ "wrong": "It was <em>2007!</em>",
+ "lost": "I lost.",
+ "back": "Easy, huh?",
+ "q": [
+  {
+   "say": "Same seven questions."
+  },
+  {
+   "say": "When did Instagram start?"
+  },
+  {
+   "say": "Twenty ten. Yes!"
+  },
+  {
+   "say": "Last one. The first iPhone?"
+  },
+  {
+   "say": "Two thousand seven!"
+  },
+  {
+   "say": "I lost."
+  }
+ ],
+ "end": {
+  "tag": "Challenge a friend",
+  "ask": "Who would you<br>challenge?",
+  "say": "Who would you challenge?"
+ },
+ "caption": "I said it was easy 😅 Who would you challenge? Tag them 👇 Play free: lumbly-game.github.io #trivia #quiz #challenge #iphone #bestfriend",
+ "speed": 1.06,
+ "first": "Question 6 of 7<br><em>3 right so far</em>",
+ "right": "Yes! <em>2010!</em>"
+}

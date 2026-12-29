@@ -23,5 +23,8 @@ for k,a0 in enumerate(t['tap']):
 for q,a0 in zip(t['qs'],t['tap']+[t['out']]):
     k=0
     while q+.5+k*.5<a0-.3:put(fx,q+.5+k*.5,tone(880,.03,.05,dec=40));k+=1
+for a0 in t.get('pop',[]):put(fx,a0,tone(660,.07,.12,dec=25));put(fx,a0+.07,tone(990,.1,.12,dec=22))
+for a0 in t.get('click',[]):put(fx,a0-.02,tone(300,.04,.12,dec=40))
+for a0,g in t.get('quick',[]):put(fx,a0,tone(784 if g else 185,.09 if g else .14,.09,dec=16));put(fx,a0+.05,tone(1047 if g else 156,.1,.08,dec=16))
 for i,f0 in enumerate((392,523,659,784)):put(fx,t['out']+i*.08,tone(f0,.2,.08,dec=10))
 x=v+m+fx;x*=.89/max(.89,abs(x).max());sf.write(W+'/a.wav',np.stack([x,x],1),R)

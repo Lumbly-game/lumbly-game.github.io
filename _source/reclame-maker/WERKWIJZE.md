@@ -20,6 +20,7 @@ De gebruiker keurde "Map Drama" af ("snap de video überhaupt niet") en vroeg op
 6. Verschilt het eerste beeld duidelijk van de vorige drie video's?
 7. Klopt elk feit, en past alle tekst in beeld? Bekijk het overzicht beeld voor beeld.
 Plaatsen gaat gewoon volgens het schema, zonder opnieuw om akkoord te vragen. Een heel nieuw soort video eerst aan de gebruiker laten zien.
+Uitdaging (mode duel, duel.js): een chat waarin een vriend zijn score stuurt, dan het echte spel en de uitslag tegen elkaar. Zeven vragen uit een categorie, met de gokken van vriend en speler; het spel telt de punten en het script stopt als het verhaal er niet mee klopt. Eerste: spec/duel-a.json (iPhone, 29 december), door de gebruiker goedgekeurd om in de planning mee te lopen: staat klaar als 1230-1-duel (30 december 12:43, TikTok en Instagram). Voor 30 december dus alleen vak 2 en 3 en de slideshow nog maken. De eerste versie (13,6 s, zes vragen in 1,3 s) vond de gebruiker te snel: "Minder snel hoor." Dus geen flitsende vragen, stem op 1.06, elke tekst lang genoeg om rustig te lezen, liever 20 s dan gehaast.
 Klaar maar nog niet gebruikt: map reserve/ (vlag-a: vlaggenvideo van 29 december; mist-a: "One country is missing", toont het spel nog niet).
 
 Maken: spec/<naam>.json, dan ./maak.sh <naam>... en klaar/<naam>.png en het log bekijken, dan ./zet-online.sh <naam>...
@@ -38,3 +39,6 @@ Op verzoek van de gebruiker ("Doe wel maar elke dag hoor", 29 december) komt op 
 - Wissel onderwerpen af: 29 vlaggen (klaar), 30 "Which came first?" (jaartallen uit questions.js, ruim uit elkaar), 31 landen aan hun vorm, daarna kiezen op cijfers. Alleen feiten uit het spel of die zeker kloppen.
 - Voor een nieuw soort vraag insta.js uitbreiden, zelfde stijl.
 - Vergelijk met de Reels op bereik, bewaard, gedeeld en reacties.
+
+## Bezoekers tellen
+Sinds 29 december (middag) telt GoatCounter bezoeken en gestarte/afgemaakte rondes. De links in de bio's zijn /?ref=tiktok en /?ref=instagram. Alleen de gebruiker kan de cijfers zien (lumbly.goatcounter.com). Stuurt de gebruiker een screenshot, neem dan mee welke video's spelers opleveren, niet alleen weergaven. Getypte adressen uit een bijschrift hebben geen ref.
