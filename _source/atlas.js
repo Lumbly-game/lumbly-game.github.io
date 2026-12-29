@@ -161,9 +161,9 @@ function likeFlags(k,i){const ok=new Set(k.i),near=FLAGS.near[I[i].f].map(n=>'f.
 function choose(k){const due=k.i.filter(isDue).sort((a,b)=>P.p[a][1]-P.p[b][1]).slice(0,ROUND),fresh=k.i.filter(i=>!lv(i)).slice(0,Math.min(NEW,ROUND-due.length)),rest=shuf(k.i.filter(i=>lv(i)&&!isDue(i))).sort((a,b)=>lv(a)-lv(b)).slice(0,ROUND-due.length-fresh.length);return[[...due,...rest],fresh]}
 const practise=k=>begin(k,...choose(k));
 function review(){begin(null,dueAll().slice(0,ROUND*2),[])}
-function begin(k,known,fresh){const ask=i=>({i,how:Math.random()<.6?'find':'name'});A={deck:k,mode:'learn',st:{},done:0,all:known.length+fresh.length,lit0:litAll()};
+function begin(k,known,fresh){window.tel?.('geography-started');const ask=i=>({i,how:Math.random()<.6?'find':'name'});A={deck:k,mode:'learn',st:{},done:0,all:known.length+fresh.length,lit0:litAll()};
  if(k)A.q=shuf([...known.map(ask),...fresh.map(i=>({i,how:'name',more:1}))]);else A.q=known.map(ask).sort((a,b)=>D.decks.indexOf(home[a.i])-D.decks.indexOf(home[b.i]));next()}
-function test(m){const r=P.run[deck.id]?.[m],ok=r&&Array.isArray(r.ids)&&r.ids.every(i=>deck.i.includes(i))&&r.ids.length;const ids=ok?r.ids:shuf(deck.i);A={deck,mode:m,q:ids.map(i=>({i,how:m})),st:{},right:ok?r.right:0,all:deck.i.length,done:deck.i.length-ids.length,miss:ok?r.miss||[]:[]};next()}
+function test(m){window.tel?.('geography-started');const r=P.run[deck.id]?.[m],ok=r&&Array.isArray(r.ids)&&r.ids.every(i=>deck.i.includes(i))&&r.ids.length;const ids=ok?r.ids:shuf(deck.i);A={deck,mode:m,q:ids.map(i=>({i,how:m})),st:{},right:ok?r.right:0,all:deck.i.length,done:deck.i.length-ids.length,miss:ok?r.miss||[]:[]};next()}
 const cap=()=>M.d.k==='cap',Q=()=>A.q[0];
 function next(){clearTimeout(A?.t);if(!A.q.length)return finish();const q=Q(),k=A.deck||home[q.i];
  // Hard mode: nothing to choose from. Finding a place on the map stays, that is no multiple choice
@@ -205,7 +205,7 @@ function answer(ok,wrong,said){const q=Q(),fl=A.k.k==='flag',e=fl?I[q.i]:M.it[A.
 $('qz-ok').onclick=confirm;$('qz-go').onclick=()=>{if(A&&!A.open&&!guard())next()};
 $('qz-in').onsubmit=e=>{e.preventDefault();if(!A)return;if(A.open)confirm();else if(!guard())next()};
 document.addEventListener('keydown',e=>{if(at!=='quiz'||!A||e.target.closest?.('header,#qz-in')||document.querySelector('dialog[open]'))return;if(e.key==='Enter'&&A.open&&Q().how==='find'&&A.sel){e.preventDefault();confirm()}else if(/^[1-4]$/.test(e.key)&&A.open&&(Q().how==='name'||(Q().how==='find'&&A.k.k==='flag')))$(Q().how==='name'?'qz-name':'fl').children[e.key-1]?.click()});
-function finish(){const a=A,miss=a.mode==='learn'?Object.keys(a.st).filter(i=>a.st[i].bad):a.miss,n=a.all,ok=n-miss.length,head=[];
+function finish(){window.tel?.('geography-finished');const a=A,miss=a.mode==='learn'?Object.keys(a.st).filter(i=>a.st[i].bad):a.miss,n=a.all,ok=n-miss.length,head=[];
  if(a.mode==='learn'){const lit=litAll()-a.lit0;head.push(txt(`${ok} of ${n} right first time`,'strong'),txt(lit?a.deck?.k==='flag'?`${count(lit,'new flag')} lit up.`:`${count(lit,'new place')} lit up on your map.`:`Your ${a.deck?word(a.deck)+'s':'places and flags'} stay lit a little longer.`,'p'))}
  else{const p=Math.floor(a.right/n*100),b=P.best[a.deck.id]??={},was=b[a.mode];b[a.mode]=Math.max(p,was||0);save();head.push(txt(`${a.right} of ${n} right: ${p}%`,'strong'),txt(p===100?a.deck.k==='flag'?'All of them. You know every flag here.':'All of them. This map is yours.':was!=null&&p>was?`Better than your last best, ${was}%.`:was!=null?`Your best is ${b[a.mode]}%.`:'That is your first score here.','p'))}
  if(miss.length)head.push(txt('To remember: '+miss.map(i=>I[i].of?`${I[i].n} (${I[i].of})`:I[i].n).join(', ')+'.','p'));note=head;x.sync();const d=a.deck;if(d){open(d);enter([$('dk-note')])}else{list();enter([$('al-note')])}}

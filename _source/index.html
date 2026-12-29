@@ -473,7 +473,9 @@ function hint(){if(!canHint())return;const q=Q(S.qs[S.i]),p=(q.a-q.lo)/(q.hi-q.l
  if(S.n!=null){keep();save()}notes([[660,0,.08,.07],[880,.08,.08,.07],[1175,.16,.2,.07]]);lab='';modes();draw();count(was,left(),S.res.length)}
 function fire(){if(!S||S.end||lit)return;const q=Q(S.qs[S.i]),[a,b]=range(q,c,w),v=xm?guess(q):0;const[lo,hi]=ends(q);if(xm?v==null||v<lo||v>hi:hinted()&&!moved)return;
  const h=xm?Math.abs(v-q.a)<=slack(q):q.a>=a&&q.a<=b;const near=!h&&(xm||moved)&&(xm?Math.abs(v-q.a):q.a<a?a-q.a:q.a-b)<=NEAR*(q.hi-q.lo);if(xm){c=(v-q.lo)/(q.hi-q.lo);w=1.6}
- S.res.push({s:[q.lo,q.hi],...(xm?{c,w:MIN,h,b:h?XOIL:near?MIN/2:0,x:1,g:v}:{c,w,h,b:h?bonus(w):near?Math.floor(w/2):0}),...(near?{k:1}:{}),...(hinted()?{t:HINT}:{})});db.hist.push([S.qs[S.i][0],xm?0:w,h?1:0]);const id=S.qs[S.i].join('-');db.seen[id]=(db.seen[id]||0)+1;db.last[id]=Date.now();
+ S.res.push({s:[q.lo,q.hi],...(xm?{c,w:MIN,h,b:h?XOIL:near?MIN/2:0,x:1,g:v}:{c,w,h,b:h?bonus(w):near?Math.floor(w/2):0}),...(near?{k:1}:{}),...(hinted()?{t:HINT}:{})});db.hist.push([S.qs[S.i][0],xm?0:w,h?1:0]);
+ const nth=S.res.length;if(nth===1||nth===N)window.tel?.((S.n!=null?'daily':'category')+(nth===N?'-finished':'-started')); // only the public site counts
+ const id=S.qs[S.i].join('-');db.seen[id]=(db.seen[id]||0)+1;db.last[id]=Date.now();
  if(S.n!=null){if(S.res.length===N){db.days[S.n]={qs:S.qs,res:S.res,on:S.n===now()};if(db.cur?.n===S.n)db.cur=null}else keep()}
  const was=Number($('to').textContent);save();push();lit=true;t0=performance.now();mood=h?'cheer':near?'idle':'sad';chime(h||(near&&2),h&&(xm||w<=8));show();count(was,left());$('nx').focus({preventScroll:true})}
 function count(a,b,me=S.res.length){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now(),e=$('to'),f=t=>{if(S?.res.length!==me)return;const p=Math.min(1,(t-t0)/400);e.textContent=Math.round(a+(b-a)*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
