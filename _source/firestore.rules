@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /duels/{id}/plays/{play} {
+      allow list: if id.matches('^[a-z0-9]{16}$') && request.query.limit <= 20;
+      allow create: if id.matches('^[a-z0-9]{16}$')
+        && play.matches('^[a-z0-9]{16}$')
+        && request.resource.data.keys().hasOnly(['r'])
+        && request.resource.data.r is string
+        && request.resource.data.r.size() < 70
+        && request.resource.data.r.matches('^1(d[0-9a-z]{1,3}|q[0-9a-z]{21})-[hxkm]{7}-[0-9a-z]{1,3}-r[hxkm]{7}-[0-9a-z]{1,3}$');
+    }
+  }
+}

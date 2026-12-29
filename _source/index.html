@@ -179,7 +179,7 @@ dialog .stats{grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:16px}
 <p><b>Know it exactly?</b>Tap Exact and type your answer. It costs 4 oil. Get it right and you win 25 oil and 50 extra points. Years must match exactly, other numbers may be 1% off. Wrong is a miss.</p>
 <p><b>Score</b>100 points per right answer, 50 extra for an exact one, plus the oil you have left times the number of right answers.</p>
 <p><b>One daily round</b>Seven mixed questions, the same for everyone, one try a day. Leave halfway and you continue where you were. Topics are unlimited.</p>
-<p><b>Challenge a friend</b>After a round you can send it as a link. Your friend gets the same seven questions and the score to beat, and can send you the result. The link holds the questions and your score, not your name.</p>
+<p><b>Challenge a friend</b>After a round you can send it as a link. Your friend gets the same seven questions and the score to beat, and you see the result on the front page. The link holds the questions and your score, not your name.</p>
 <p><b>Atlas</b>Learn countries, capitals, cities, seas, rivers and provinces on a map, and the flag of every country. A place or flag lights up once you can find it yourself. It comes back after 1, 3, 7, 21 and 60 days, and shines brighter each time you still know it. In hard mode you type the name instead of picking it from four. Map data: Natural Earth, US Census, GeoNames and world-countries. Flags: flag-icons.</p>
 <p><b>Leaderboard</b>Join if you like. Other players then see your name and your daily scores, and nothing else. You can leave at any time.</p>
 <div class="acts"><button class="main" data-x>Close</button></div></dialog>
@@ -468,8 +468,21 @@ const board=(a,b,la='You',lb='Your friend')=>{const side=(x,l,y)=>`<div class="$
 const verdict=(p,q)=>p>q?'You win!':p<q?'Your friend wins':"It's a draw";
 const topicOf=qs=>qs.every(q=>q[0]===qs[0][0])?qs[0][0]:undefined;
 let badLink=false;
-{const u=new URLSearchParams(location.search),code=u.get('vs');if(code!=null){u.delete('vs');try{history.replaceState(history.state,'',location.pathname+(String(u)?'?'+u:'')+location.hash)}catch{}
- const v=unpack(code);if(!v)badLink=true;else{if(db.vs?.code!==code)db.vs={code};save();if(!own(v))window.tel?.(v.r?'challenge-result':'challenge-opened')}}}
+// Results come back by themselves through a small database (Firestore). It holds one line per played challenge:
+// the same code as in a link, under a random id only the two players have. Without a project name it is off
+const DUEL_DB='lumblygame-1f006',plays=id=>`https://firestore.googleapis.com/v1/projects/${DUEL_DB}/databases/(default)/documents/duels/${id}/plays`,okId=x=>/^[a-z0-9]{16}$/.test(x||'');
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>(x%36).toString(36)).join('');
+async function report(v,res){const k=part2(v.code),d=db.duel[k];if(!DUEL_DB||!d||!okId(d.g)||d.busy===d.g)return;
+ const tell=()=>{const e=$('sn');if(e&&S?.end&&S.vs&&part2(S.vs.code)===k)e.textContent='Your friend can see this result too.'};if(d.done===d.g)return tell();
+ const g=d.g;d.busy=g;d.pid??=newId();try{const x=await fetch(plays(g)+'?documentId='+d.pid,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{r:{stringValue:pack(res,v.n,v.qs)+`-r${v.m}-${v.p.toString(36)}`}}})});if(x.ok||x.status===409){const e=db.duel[k];if(e)e.done=g;save();tell()}}catch{}finally{const e=db.duel[k];if(e)delete e.busy;d.busy=null}}
+let asked=0;
+async function results(){if(!DUEL_DB||S||db.vs||badLink||Date.now()-asked<2e4)return;asked=Date.now();
+ const L=Object.entries(db.duel).filter(([,d])=>okId(d.id)&&Date.now()-d.sentAt<12096e5).sort((a,b)=>b[1].sentAt-a[1].sentAt).slice(0,5);
+ for(const[k,d]of L)try{const x=await fetch(plays(d.id)+'?pageSize=20');if(!x.ok)continue;for(const y of(await x.json()).documents||[]){const p=y.name.split('/').pop(),code=y.fields?.r?.stringValue,e=db.duel[k];if(!e||e.got?.includes(p))continue;
+   const v=unpack(code);if(!v||part2(code)!==k||!same(played(v),v.o)){(e.got??=[]).push(p);continue}
+   if(S||db.vs||badLink)return;(e.got??=[]).push(p);db.vs={code};asked=0;save();window.tel?.('challenge-result');return show()}}catch{}save()}
+{const u=new URLSearchParams(location.search),code=u.get('vs'),g=u.get('g');if(code!=null){u.delete('vs');u.delete('g');try{history.replaceState(history.state,'',location.pathname+(String(u)?'?'+u:'')+location.hash)}catch{}
+ const v=unpack(code);if(!v)badLink=true;else{if(db.vs?.code!==code)db.vs={code};if(okId(g)&&!own(v)&&!v.r)db.vs.g=g;save();if(!own(v))window.tel?.(v.r?'challenge-result':'challenge-opened')}}}
 function invite(){const v=badLink?null:unpack(db.vs?.code),b=$('duel'),n=now();b.hidden=!v&&!badLink;const r=v&&played(v),today=!!v&&!r&&v.n===n,go=db.vs?.res?.length||(today&&db.cur?.n===n?db.cur.res.length:0);
  $('bDay').hidden=$('when').hidden=today;$('bDay').classList.toggle('main',!v);if(b.hidden)return;
  const t=!v?'':v.n===n?"Today's daily round":v.n!=null?'Daily round '+v.n:CATS[topicOf(v.qs)]??'Seven questions',
@@ -478,16 +491,16 @@ function invite(){const v=badLink?null:unpack(db.vs?.code),b=$('duel'),n=now();b
  :same(r,v.o)?`<h2>Your friend has played</h2><p>${t}</p><p><strong>${verdict(v.o.p,v.p)}</strong></p>${board(v.o,v)}<button class="main" id="dGo">See the answers</button><button id="dNo">Close</button>`
  :v.o&&!r?`<h2>The result is in</h2><p>${t}</p><p><strong>${v.o.p>v.p?'The challenger wins':v.o.p<v.p?'The challenger loses':"It's a draw"}</strong></p>${board(v.o,v,'Challenger','Friend')}<p>${go?'You are playing the same questions.':'Not your challenge? You can still join in.'}</p><button class="main" id="dGo">${go?`Continue: question ${go+1} of ${N}`:'Play the same questions'}</button><button id="dNo">Close</button>`
  :`<h2>${r?'Your friend played this round':'A friend challenges you'}</h2><p>${t}</p><p><strong>${v.h} of ${N} right, ${v.p} points</strong></p><p>${r?'And so did you.':'You get the same questions. Can you beat that?'}</p><button class="main" id="dGo">${r?'See who won':go?`Continue: question ${go+1} of ${N}`:'Take the challenge'}</button><button id="dNo">No thanks</button>`;
- if(b.h0!==h){b.innerHTML=b.h0=h;if($('dGo'))$('dGo').onclick=take;$('dNo').onclick=()=>{db.vs=null;badLink=false;save();show()}}}
-function take(){const v=unpack(db.vs?.code);if(!v)return show();const r=played(v),mineToo=own(v);if(!mineToo)note(v.code,{vs:v.code});
+ if(b.h0!==h){b.innerHTML=b.h0=h;if($('dGo'))$('dGo').onclick=take;$('dNo').onclick=()=>{db.vs=null;badLink=false;save();show();results()}}}
+function take(){const v=unpack(db.vs?.code);if(!v)return show();const r=played(v),mineToo=own(v);if(!mineToo)note(v.code,{vs:v.code,...(okId(db.vs.g)?{g:db.vs.g}:{})});
  if(v.n!=null&&(db.days[v.n]||v.n===now())){db.vs=null;save();return begin(v.n)}
  if(r){db.vs=null;save();S={n:null,qs:v.qs,res:r,i:N-1,end:true,k:topicOf(v.qs),vs:mineToo?null:v};lit=false;seen=seen&&'x';return show()}
  save();begin(null,v.qs,topicOf(v.qs),v)}
 // Share sheet on a phone, clipboard where there is none. Closing the sheet is not an error
 async function share(b,o,event,done,after){try{if(navigator.share)await navigator.share(o);else{await navigator.clipboard.writeText([o.text,o.url].filter(Boolean).join('\n'));b.textContent=done}window.tel?.(event);after?.()}catch(e){if(e?.name!=='AbortError')b.textContent='Sharing is blocked here'}}
 const page=()=>location.origin+location.pathname;
-function sendRound(){const p=score(S.res),h=S.res.filter(r=>r.h).length,v=S.vs&&!settled(S.vs,S.res)?S.vs:null,code=pack(S.res,S.n??S.vs?.n,S.qs)+(v?`-r${v.m}-${v.p.toString(36)}`:'');note(code,{sent:code,...(S.n==null?{res:S.res}:{})});save();
- share($('ch'),{text:v?p>v.p?`I win, ${p} to ${v.p}! See how we both did on Lumbly:`:p<v.p?`You win, ${v.p} to ${p}. See how we both did on Lumbly:`:`It's a draw, ${p} points each! See how we both did on Lumbly:`:`I got ${h} of ${N} right on Lumbly: ${p} points. You get the same questions. Can you beat me?`,url:page()+'?vs='+code},v?'challenge-reply':'challenge-sent','Link copied',()=>{const e=$('sn');if(e)e.textContent=v?'Sent. Your friend can now see who won.':'When your friend is done, they tap "Send result back". Open that link to see who won.'})}
+function sendRound(){const p=score(S.res),h=S.res.filter(r=>r.h).length,v=S.vs&&!settled(S.vs,S.res)?S.vs:null,code=pack(S.res,S.n??S.vs?.n,S.qs)+(v?`-r${v.m}-${v.p.toString(36)}`:'');note(code,{sent:code,...(S.n==null?{res:S.res}:{})});const d=db.duel[part2(code)];if(DUEL_DB&&!v){d.id??=newId();d.sentAt=Date.now()}save();
+ share($('ch'),{text:v?p>v.p?`I win, ${p} to ${v.p}! See how we both did on Lumbly:`:p<v.p?`You win, ${v.p} to ${p}. See how we both did on Lumbly:`:`It's a draw, ${p} points each! See how we both did on Lumbly:`:`I got ${h} of ${N} right on Lumbly: ${p} points. You get the same questions. Can you beat me?`,url:page()+'?vs='+code+(DUEL_DB&&!v?'&g='+d.id:'')},v?'challenge-reply':'challenge-sent','Link copied',()=>{const e=$('sn');if(e)e.textContent=v?'Sent. Your friend can now see who won.':DUEL_DB?'When your friend is done, you see who won here on the front page of Lumbly.':'When your friend is done, they tap "Send result back". Open that link to see who won.'})}
 function sendScore(){const o={text:`Lumbly, ${topic()}\n${S.res.map(r=>r.h?r.x?'🎯':'🚢':r.k?'🛟':'🌊').join('')}\n${S.res.filter(r=>r.h).length}/${N} right, ${score(S.res)} points\n${page()}`};
  if(navigator.share&&navigator.canShare)try{const f=[picture()];if(navigator.canShare({files:f}))o.files=f}catch{}share($('cp'),o,'score-shared','Copied')}
 // The picture: the scene behind the result, blown up, with the score on paper. Made at once, or a phone no longer sees the tap
@@ -521,7 +534,7 @@ function begin(n,qs,k,vs){if(n!=null&&db.days[n])S={n,qs:db.days[n].qs||night(n)
  else{const o=vs&&okRes(db.vs?.res)?db.vs:null,res=o?.res||[];S={n,qs:qs||night(n).map(live),res,i:res.length,k,...(o?.hint?{hint:o.hint}:{})}}
  S.vs=vs||(n!=null?unpack(db.duel['d'+n.toString(36)]?.vs):null);
  lit=false;xm=moved=false;typed='';$('go').disabled=false;c=.5;w=14;seen=seen&&'x';$('hint').hidden=hist().length>1;document.querySelectorAll('dialog[open]').forEach(d=>d.close());show()}
-const keep=()=>{const o={res:S.res,...(S.hint?{hint:S.hint}:{})};if(S.n!=null)db.cur={n:S.n,qs:S.qs,...o};else if(S.vs)db.vs={code:S.vs.code,...o}};
+const keep=()=>{const o={res:S.res,...(S.hint?{hint:S.hint}:{})};if(S.n!=null)db.cur={n:S.n,qs:S.qs,...o};else if(S.vs)db.vs={code:S.vs.code,...(db.vs?.g?{g:db.vs.g}:{}),...o}};
 // The half that stays is the same for everyone and says nothing about where in it the answer is
 function hint(){if(!canHint())return;const q=Q(S.qs[S.i]),p=(q.a-q.lo)/(q.hi-q.lo),[k,i]=S.qs[S.i],z=Math.max(0,p-.47),y=Math.min(.5,p-.03);
  const was=left();S.hint=[S.i,Math.round((z+rng(k*1009+i*7+3)()*(y-z))*100)/100];const[L,Z]=lim();if(c-w/200<L||c+w/200>Z){c=L+.25;moved=false}typed='';
@@ -547,14 +560,14 @@ function ending(){const v=S.vs,me={p:score(S.res),m:S.res.map(mark).join('')},ba
  <h3 class="cap">Your answers</h3><div class="paper">${S.qs.map((x,i)=>{const r=S.res[i],q=Q(x,r);return`<div class="row ${r.h?'':r.k?'near':'miss'}">${ico(r.h?'yes':'no')}<span>${q.t}</span><strong>${val(q.a,q)}<br><em>${r.h?`${r.x?'Exact ':''}+${r.b||0} oil`:r.k?`So close, +${r.b} oil`:'Missed'}${r.t?`<br>Hint −${r.t}`:''}</em></strong><div class="bar rule" role="img" aria-label="Range of ${r.w} litres, ${r.h?'right':'missed'}"><i style="left:${r.c*100-(r.x?1:r.w/2)}%;width:${r.x?2:r.w}%"></i><b style="left:${(q.a-q.lo)/(q.hi-q.lo)*100}%"></b></div></div>`}).join('')}</div>
  <div class="acts"><button id="again">${daily?"Play today's daily round":S.n!=null||S.k==null?'Play a topic':`More ${CATS[S.k]}`}</button>${S.n==null&&S.k!=null&&!daily?'<button id="oth">All topics</button>':''}</div>`;
  scrollTo(0,0);paintBoards();if(S.n===now())push().then(loadScores);
- $('ch').onclick=sendRound;$('cp').onclick=sendScore;
+ if(back)report(v,S.res);$('ch').onclick=sendRound;$('cp').onclick=sendScore;
  $('again').onclick=()=>daily?begin(now()):S.n==null&&S.k!=null?free(S.k):pick();if($('oth'))$('oth').onclick=pick}
 // A round on one topic (k), as often as you like. Questions you have seen least come first, then those
 // seen longest ago. What the daily rounds of the next 30 days will ask is left out
 function free(k){const seen=i=>[db,...Object.values(db.far||{})].reduce((a,d)=>a+(d.seen?.[k+'-'+i]||0),0),n=now(),soon=new Set;
  for(let d=n;d<n+30;d++)for(const[c,i]of night(d))if(c===k)soon.add(i);
  begin(null,shuf(POOL[k].filter(i=>!soon.has(i)).map(i=>[k,i]),Math.random).sort((a,b)=>seen(a[1])-seen(b[1])||(db.last[k+'-'+a[1]]||0)-(db.last[k+'-'+b[1]]||0)).slice(0,N),k)}
-const home=()=>{seen=seen&&'x';S=null;lit=false;show();scrollTo(0,0)},pick=()=>{home();cats(true)};
+const home=()=>{seen=seen&&'x';S=null;lit=false;show();scrollTo(0,0);results()},pick=()=>{home();cats(true)};
 $('topics').innerHTML=CATS.map(x=>`<button>${x}</button>`).join('');[...$('topics').children].forEach((b,i)=>b.onclick=()=>free(i));
 function openLog(){const n=now(),D=Object.values(db.days),H=hist();let st=0;for(let i=db.days[n]?.on?n:n-1;db.days[i]?.on;i--)st++;
  const pc=a=>a.length?Math.round(a.filter(x=>x[2]).length/a.length*100):0,hb=(l,a)=>`<div class="hb"><span>${l}</span><div class="tank"><i style="width:${pc(a)}%"></i></div><span>${a.length?pc(a)+'% right':'None yet'}</span></div>`;
@@ -610,6 +623,6 @@ $('pad').onclick=e=>{const k=e.target.dataset?.k;if(k)press(k)};$('mR').onclick=
 document.addEventListener('keydown',e=>{if(!xm||lit||!S||S.end||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest?.('header,#modes'))return;
  if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('Del');else if(e.key==='Enter')fire();else return;e.preventDefault()});
 // Page left open past midnight: offer the new day's round
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!S)show();pull();syncAtlas(true)}else syncAtlas()});setInterval(()=>{if(!S&&!document.querySelector('dialog[open]'))show()},6e4);setInterval(()=>{if($('ck'))$('ck').textContent=clock()},1000);
-const ro=new ResizeObserver(draw);ro.observe($('stage'));document.fonts?.ready.then(()=>{key=lab='';draw()});show();connect();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!S)show();results();pull();syncAtlas(true)}else syncAtlas()});setInterval(()=>{if(!S&&!document.querySelector('dialog[open]')){show();if(!document.hidden)results()}},6e4);setInterval(()=>{if($('ck'))$('ck').textContent=clock()},1000);
+const ro=new ResizeObserver(draw);ro.observe($('stage'));document.fonts?.ready.then(()=>{key=lab='';draw()});show();connect();results();
 }</script></body></html>
