@@ -146,11 +146,14 @@ dialog .stats{grid-template-columns:repeat(2,1fr);gap:16px 8px;margin-top:16px}
 @media(min-width:700px){#q{padding:20px 220px 0}#nm{text-align:left}}
 @media(min-width:760px){#al-decks{grid-template-columns:repeat(3,minmax(0,1fr))}#qz-name{grid-template-columns:repeat(4,1fr)}#topics{grid-template-columns:repeat(6,minmax(0,1fr))}dialog .stats{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#duel{text-align:center}#duel h2{font-size:32px;line-height:28px;color:#a5313a}#duel p{text-wrap:balance;margin:8px 0 0;color:var(--pk);text-transform:none;letter-spacing:0}#duel strong{font-size:26px}#duel button{margin-top:16px}#duel #dNo{color:var(--ink);padding:8px 20px;margin-top:20px;font-size:22px;min-height:44px}#start #bDay{width:100%}
+.duel{display:grid;grid-template-columns:1fr 1fr;margin:12px 0}.duel>div+div{border-left:4px solid var(--paper2)}.duel span{display:block;color:var(--pks)}.duel b{display:block;font-size:44px;line-height:44px}.duel .won b{color:#a5313a}.duel p{display:flex;justify-content:center;gap:4px;margin:4px 0 0}.duel i{width:12px;height:12px;background:var(--beam);box-shadow:inset 0 0 0 2px #c9822e}.duel .no{box-shadow:none;background:conic-gradient(from 45deg,#c93a3a 0 0) center/100% 4px no-repeat}.duel .near{box-shadow:none;background:conic-gradient(from 45deg,#e07f22 0 0) center/100% 8px no-repeat}
+.send{display:flex;flex-wrap:wrap;gap:16px;margin:20px 4px 8px}.send button{flex:1 1 auto;font-size:25px;min-height:52px}.send button:not(.main){color:var(--ink)}
 #fleet .near{background:conic-gradient(from 45deg,#f0953c 0 0) center/100% 8px no-repeat}#ov .near{background:#f0953c;color:var(--pk)}#res.near h3{color:#ffb35c}.row.near svg{fill:#c9822e}.row.near em{color:#8a5210}.near .bar b{background:#c9822e}
 </style>
 <script>(()=>{let own=false;const h=location.hash;try{if(h==='#dont-count')localStorage.setItem('skipgc','t');if(h==='#count')localStorage.removeItem('skipgc');own=localStorage.getItem('skipgc')==='t'}catch{}
-const send=(p,t)=>{if(own||location.hostname!=='lumbly-game.github.io'||window!==parent)return;try{const d={p,t,r:document.referrer,q:location.search,s:screen.width,rnd:Math.random().toString(36).slice(2,7)};if(t)d.e='true';if(navigator.webdriver)d.b=153;const u='https://lumbly.goatcounter.com/count?'+new URLSearchParams(d);if(!navigator.sendBeacon?.(u))new Image().src=u}catch{}};
-const T={'daily-started':'Daily round started','daily-finished':'Daily round finished','category-started':'Category round started','category-finished':'Category round finished','geography-started':'Geography round started','geography-finished':'Geography round finished'};
+const send=(p,t)=>{if(own||location.hostname!=='lumbly-game.github.io'||window!==parent)return;try{const d={p,t,r:document.referrer,q:new URLSearchParams(location.search).has('vs')?'?ref=friend':location.search,s:screen.width,rnd:Math.random().toString(36).slice(2,7)};if(t)d.e='true';if(navigator.webdriver)d.b=153;const u='https://lumbly.goatcounter.com/count?'+new URLSearchParams(d);if(!navigator.sendBeacon?.(u))new Image().src=u}catch{}};
+const T={'daily-started':'Daily round started','daily-finished':'Daily round finished','category-started':'Category round started','category-finished':'Category round finished','challenge-opened':'Challenge link opened','challenge-started':'Challenge round started','challenge-finished':'Challenge finished','challenge-sent':'Challenge sent','score-shared':'Score shared','geography-started':'Geography round started','geography-finished':'Geography round finished'};
 window.tel=n=>{if(T[n])send(n,T[n])};send('/','');
 if(h==='#dont-count'||h==='#count'){history.replaceState(null,'',location.pathname+location.search);addEventListener('load',()=>setTimeout(()=>alert(own?'Done. Visits on this device are no longer counted.':'Visits on this device are counted again.'),300))}})()</script><style>#bTop[hidden]{display:none}#start #site{text-align:center;margin:20px 0 0;color:var(--soft);text-transform:none;letter-spacing:0}#site a,dialog a{color:inherit;display:inline-block;padding:12px}dialog a{padding-left:0}</style>
 </head><body><noscript><p style="padding:24px">Lumbly needs JavaScript to run.</p></noscript>
@@ -160,7 +163,7 @@ if(h==='#dont-count'||h==='#count'){history.replaceState(null,'',location.pathna
 <div id="poster"><h1>LUMBLY</h1><h2>Guess the range, not the number</h2></div>
 <div id="q" hidden><small id="qc"></small><h2 id="qt"></h2></div></div>
 <main id="panel">
-<div id="start"><button class="main" id="bDay"></button><div id="when"></div><button class="row" id="bCat" aria-expanded="false" aria-controls="topics"><b>Categories</b><span>Pick a topic</span></button><div id="topics" hidden></div><p id="then"></p><button class="row" id="bAtlas"><b>Practise geography</b><span id="atN"></span></button><p id="site"><a href="privacy.html">Privacy and credits</a></p></div>
+<div id="start"><div class="paper" id="duel" hidden></div><button class="main" id="bDay"></button><div id="when"></div><button class="row" id="bCat" aria-expanded="false" aria-controls="topics"><b>Categories</b><span>Pick a topic</span></button><div id="topics" hidden></div><p id="then"></p><button class="row" id="bAtlas"><b>Practise geography</b><span id="atN"></span></button><p id="site"><a href="privacy.html">Privacy and credits</a></p></div>
 <div id="turn" hidden>
 <div class="oil"><div id="fleet" role="img"></div><span>Oil</span><div class="tank"><i id="ti"></i><b id="tb"></b></div><span id="to"></span></div>
 <div id="cell"><div id="play"><div id="modes" role="group" aria-label="How to answer"><button id="mR">Range</button><button id="mX" aria-label="Exact number">Exact</button><button id="mH"></button></div><p id="hint">Drag the white ends around the answer</p><output id="rd"></output>
@@ -187,6 +190,7 @@ if(h==='#dont-count'||h==='#count'){history.replaceState(null,'',location.pathna
 <p><b>Know it exactly?</b>Tap Exact and type your answer. It costs 4 oil. Get it right and you win 25 oil and 50 extra points. Years must match exactly, other numbers may be 1% off. Wrong is a miss.</p>
 <p><b>Score</b>100 points per right answer, 50 extra for an exact one, plus the oil you have left times the number of right answers.</p>
 <p><b>One daily round</b>Seven mixed questions, the same for everyone, one try a day. Leave halfway and you continue where you were. Topics are unlimited.</p>
+<p><b>Challenge a friend</b>After a round you can send it as a link. Your friend gets the same seven questions and the score to beat. The link holds the questions and your score, not your name.</p>
 <p><b>Atlas</b>Learn countries, capitals, cities, seas, rivers and provinces on a map, and the flag of every country. A place or flag lights up once you can find it yourself. It comes back after 1, 3, 7, 21 and 60 days, and shines brighter each time you still know it. In hard mode you type the name instead of picking it from four. Map data: Natural Earth, US Census, GeoNames and world-countries. Flags: flag-icons.</p>
 <p><b>Your progress</b>Your scores and your Atlas are kept in this browser, on this device. Clearing your browser data clears them too.</p><p><a href="privacy.html">Privacy and credits</a></p>
 <div class="acts"><button class="main" data-x>Close</button></div></dialog>
@@ -197,7 +201,7 @@ if(h==='#dont-count'||h==='#count'){history.replaceState(null,'',location.pathna
 <script>{
 const $=i=>document.getElementById(i),CATS=Object.keys(QUESTIONS),N=7,OIL=100,MIN=4,PER=14,KEY='strijklicht1';
 const RANK=['Blackout','Tealight','Torch','Storm lantern','Harbour light','Beacon','Head keeper','North Star'];
-let db={days:{},hist:[],cur:null,snd:true,seen:{},last:{}};
+let db={days:{},hist:[],cur:null,snd:true,seen:{},last:{},duel:{}};
 try{db=Object.assign(db,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}};
 // Fixed order per night: everyone gets the same questions on the same date
@@ -246,7 +250,7 @@ const Q=([c,i],r)=>{const[t,a,l0,h0,u,f,l1,h1]=QUESTIONS[CATS[c]][i],[lo,hi]=r?r
 const fmt=(v,q)=>q.u===''?String(v):String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g,Math.abs(v)>9999?',':'').replace(/^/,v<0?'−':'');
 const un=q=>q.u===''?'':q.u==='%'?'%':' '+q.u;
 const val=(v,q)=>q.u==='K'?'K '+v:fmt(v,q)+un(q);
-const topic=()=>S.n!=null?'Daily round '+S.n:CATS[S.k];
+const topic=()=>{const n=S.n??S.vs?.n;return n!=null?'Daily round '+n:CATS[S.k]??'Challenge'};
 const ICO={down:['............','............','............','##........##','###......###','.###....###.','..###..###..','...######...','....####....','.....##.....','............','............'],home:['.....##.....','....####....','...######...','..########..','.##########.','############','..########..','..########..','..###..###..','..###..###..','..###..###..'],
 snd:['.....#......','....##...#..','...###....#.','######..#.#.','######..#.#.','######..#.#.','######..#.#.','...###....#.','....##...#..','.....#......'],mute:['.....#......','....##......','...###......','######.#..#.','######..##..','######..##..','######.#..#.','...###......','....##......','.....#......'],
 book:['.####..####.','######.#####','#....#.....#','#.##.#.###.#','#....#.....#','#.##.#.###.#','#....#.....#','#.##.#.###.#','#....#.....#','############','.####..####.'],help:['...#####....','..##...##...','..##...##...','.......##...','......##....','.....##.....','.....##.....','............','.....##.....','.....##.....'],
@@ -412,7 +416,7 @@ let pulled=-1e9;
 async function pull(){if(!cloud.on||performance.now()-pulled<2e4)return;pulled=performance.now();
  try{const[snap,me]=await Promise.all([cloud.db.collection(mine()).get(),cloud.db.doc('scores/'+cloud.uid).get()]);
   // Someone else used this browser before: their progress is safe in their own account
-  if(db.uid&&db.uid!==cloud.uid){db={days:{},hist:[],cur:null,snd:db.snd,seen:{},last:{}};S=null;lit=false;if(atlas)atlas.wipe();else try{localStorage.removeItem('strijklicht-atlas')}catch{}}
+  if(db.uid&&db.uid!==cloud.uid){db={days:{},hist:[],cur:null,snd:db.snd,seen:{},last:{},duel:{}};S=null;lit=false;if(atlas)atlas.wipe();else try{localStorage.removeItem('strijklicht-atlas')}catch{}}
   if(cloud.can!==false)db.uid=cloud.uid;db.dev??=Math.random().toString(36).slice(2,10);db.up??={};
   const n=now(),far={},had=!!db.days[n];
   for(const d of snap.docs){const x=d.data();if(d.id.startsWith('day-')&&known(x.qs)&&okRes(x.res,N)){const k=+d.id.slice(4);db.days[k]={qs:x.qs,res:x.res,on:!!x.on};db.up[k]=1}
@@ -458,6 +462,50 @@ async function join(on){db.join=on;save();if(on)await push();else{await job;dele
 function openTop(w=1){$('dTop').querySelectorAll('[data-w]').forEach(e=>e.tagName==='BUTTON'?e.setAttribute('aria-pressed',+e.dataset.w===w):e.dataset.w=w);if(!$('dTop').open)$('dTop').showModal();paintBoards();loadScores()}
 $('dTop').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>openTop(+b.dataset.w));$('bTop').onclick=()=>openTop();
 
+// Challenges. A link holds the round (d: a daily round, q: seven questions), what was right and the points. No name.
+const mark=r=>r.h?r.x?'x':'h':r.k?'k':'m',MARK={h:'hit',x:'hit',k:'near',m:'no'},part2=code=>code.slice(1).split('-')[0];
+const pack=(res,n,qs)=>`1${n!=null?'d'+n.toString(36):'q'+qs.map(([c,i])=>c.toString(36)+i.toString(36).padStart(2,'0')).join('')}-${res.map(mark).join('')}-${score(res).toString(36)}`;
+function unpack(code){const m=/^1(?:d([0-9a-z]{1,3})|q([0-9a-z]{21}))-([hxkm]{7})-([0-9a-z]{1,3})$/.exec(code||'');if(!m)return null;
+ const n=m[1]?parseInt(m[1],36):null,p=parseInt(m[4],36),h=m[3].replace(/[km]/g,'').length;if(n!=null&&(n<1||n>now()+1)||p>3000||p<h*100||!h&&p)return null;
+ const qs=n!=null?night(n).map(live):m[2].match(/.../g).map(x=>[parseInt(x[0],36),parseInt(x.slice(1),36)]);
+ return known(qs)&&new Set(qs.map(String)).size===N?{code,n,qs,p,h,m:m[3]}:null}
+// What this browser remembers about a round that was sent or received
+const note=(code,o)=>{const k=part2(code);db.duel[k]={...db.duel[k],...o,at:Date.now()};const a=Object.entries(db.duel);if(a.length>40)db.duel=Object.fromEntries(a.sort((x,y)=>y[1].at-x[1].at).slice(0,40))};
+const played=v=>v.n!=null&&db.days[v.n]?.res||(okRes(db.duel[part2(v.code)]?.res,N)?db.duel[part2(v.code)].res:null);
+const own=v=>{const r=played(v);return!!r&&!!db.duel[part2(v.code)]?.sent&&pack(r,v.n,v.qs)===v.code};
+const topicOf=qs=>qs.every(q=>q[0]===qs[0][0])?qs[0][0]:undefined;
+let badLink=false;
+{const u=new URLSearchParams(location.search),code=u.get('vs');if(code!=null){u.delete('vs');try{history.replaceState(history.state,'',location.pathname+(String(u)?'?'+u:'')+location.hash)}catch{}
+ const v=unpack(code);if(!v)badLink=true;else{if(db.vs?.code!==code)db.vs={code};save();if(!own(v))window.tel?.('challenge-opened')}}}
+function invite(){const v=badLink?null:unpack(db.vs?.code),b=$('duel'),n=now();b.hidden=!v&&!badLink;const r=v&&played(v),today=!!v&&!r&&v.n===n,go=db.vs?.res?.length||(today&&db.cur?.n===n?db.cur.res.length:0);
+ $('bDay').hidden=$('when').hidden=today;$('bDay').classList.toggle('main',!v);if(b.hidden)return;
+ const t=!v?'':v.n===n?"Today's daily round":v.n!=null?'Daily round '+v.n:CATS[topicOf(v.qs)]??'Seven questions',
+ h=!v?`<h2>This link is broken</h2><p>Ask your friend to send the challenge again.</p><button id="dNo">OK</button>`
+ :own(v)?`<h2>This is your own link</h2><p>It works. Send it to a friend to play against them.</p><button class="main" id="dGo">See your result</button><button id="dNo">Close</button>`
+ :`<h2>${r?'Your friend played this round':'A friend challenges you'}</h2><p>${t}</p><p><strong>${v.h} of ${N} right, ${v.p} points</strong></p><p>${r?'And so did you.':'You get the same questions. Can you beat that?'}</p><button class="main" id="dGo">${r?'See who won':go?`Continue: question ${go+1} of ${N}`:'Take the challenge'}</button><button id="dNo">No thanks</button>`;
+ if(b.h0!==h){b.innerHTML=b.h0=h;if($('dGo'))$('dGo').onclick=take;$('dNo').onclick=()=>{db.vs=null;badLink=false;save();show()}}}
+function take(){const v=unpack(db.vs?.code);if(!v)return show();const r=played(v),mineToo=own(v);if(!mineToo)note(v.code,{vs:v.code});
+ if(v.n!=null&&(db.days[v.n]||v.n===now())){db.vs=null;save();return begin(v.n)}
+ if(r){db.vs=null;save();S={n:null,qs:v.qs,res:r,i:N-1,end:true,k:topicOf(v.qs),vs:mineToo?null:v};lit=false;seen=seen&&'x';return show()}
+ save();begin(null,v.qs,topicOf(v.qs),v)}
+// Share sheet on a phone, clipboard where there is none. Closing the sheet is not an error
+async function share(b,o,event,done){try{if(navigator.share)await navigator.share(o);else{await navigator.clipboard.writeText([o.text,o.url].filter(Boolean).join('\n'));b.textContent=done}window.tel?.(event)}catch(e){if(e?.name!=='AbortError')b.textContent='Sharing is blocked here'}}
+const page=()=>location.origin+location.pathname;
+function sendRound(){const p=score(S.res),h=S.res.filter(r=>r.h).length,v=S.vs,code=pack(S.res,S.n??v?.n,S.qs);note(code,{sent:1,...(S.n==null?{res:S.res}:{})});save();
+ share($('ch'),{text:v?p>v.p?`I win, ${p} to ${v.p}! See how we both did on Lumbly:`:p<v.p?`You win, ${v.p} to ${p}. See how we both did on Lumbly:`:`It's a draw, ${p} points each! See how we both did on Lumbly:`:`I got ${h} of ${N} right on Lumbly: ${p} points. You get the same questions. Can you beat me?`,url:page()+'?vs='+code},'challenge-sent','Link copied')}
+function sendScore(){const o={text:`Lumbly, ${topic()}\n${S.res.map(r=>r.h?r.x?'🎯':'🚢':r.k?'🛟':'🌊').join('')}\n${S.res.filter(r=>r.h).length}/${N} right, ${score(S.res)} points\n${page()}`};
+ if(navigator.share&&navigator.canShare)try{const f=[picture()];if(navigator.canShare({files:f}))o.files=f}catch{}share($('cp'),o,'score-shared','Copied')}
+// The picture: the scene behind the result, blown up, with the score on paper. Made at once, or a phone no longer sees the tap
+function picture(){const c=document.createElement('canvas'),w=c.width=1080,g=c.getContext('2d'),sc=$('sc'),q=9;c.height=1350;g.imageSmoothingEnabled=false;g.fillStyle='#0a151c';g.fillRect(0,0,w,1350);
+ const ch2=Math.min(sc.height,94);const sx=Math.round(sc.width/2-60),sy=sc.height-ch2;for(let y=810-ch2*q;y>-36;y-=4*q)g.drawImage(sc,sx,sy,120,4,0,y-4*q,1080,4*q);g.drawImage(sc,sx,sy,120,ch2,0,810-ch2*q,1080,ch2*q);
+ const T=(s,x,y,f,col,sh)=>{g.font=f;g.textAlign='center';if(sh){g.fillStyle=sh;g.fillText(s,x+8,y+8)}g.fillStyle=col;g.fillText(s,x,y)},J='"Jersey 15",monospace';
+ T('LUMBLY',540,150,'104px "Press Start 2P",monospace','#ffd65c','#7a2f33');
+ const x=108,y=770,W2=864,H2=530;g.fillStyle='#1a0f14';g.fillRect(x-12,y,W2+24,H2);g.fillRect(x,y-12,W2,H2+24);g.fillStyle='#f2dfb8';g.fillRect(x,y,W2,H2);g.fillStyle='#fff3d6';g.fillRect(x,y,W2,12);g.fillStyle='#d9b679';g.fillRect(x,y+H2-12,W2,12);
+ const h=S.res.filter(r=>r.h).length;T(topic(),540,y+80,'60px '+J,'#a5313a');T(score(S.res)+' points',540,y+196,'124px '+J,'#2a1720');T(`${h} of ${N} right`,540,y+268,'64px '+J,'#2a1720');
+ S.res.forEach((r,i)=>{const a=540-7*56+i*112+8,b=y+308,m=mark(r);g.fillStyle='#1a0f14';g.fillRect(a-6,b-6,108,108);g.fillStyle={hit:'#ffd65c',near:'#f0953c',no:'#24434a'}[MARK[m]];g.fillRect(a,b,96,96);g.fillStyle=m==='m'?'#f2574b':'#2a1720';ICO[r.h?'yes':'no'].forEach((l,j)=>[...l].forEach((z,k)=>{if(z==='#')g.fillRect(a+12+k*6,b+15+j*6,6,6)}))});
+ T('lumbly-game.github.io',540,y+482,'60px '+J,'#a5313a');
+ const d=atob(c.toDataURL('image/png').split(',')[1]);return new File([Uint8Array.from(d,z=>z.charCodeAt(0))],'lumbly.png',{type:'image/png'})}
+
 // Game flow
 let seen='';
 function show(){if(atlas?.on())return;const p=S&&!S.end,e=S?.end,at=S?(e?'end':'q'+S.i):'home',fresh=at!==seen;if(fresh&&seen)old=true;const was=seen;seen=at;$('start').hidden=!!S;$('poster').hidden=!!S;$('turn').hidden=!p;$('q').hidden=!p;$('end').hidden=!e;
@@ -468,42 +516,45 @@ function show(){if(atlas?.on())return;const p=S&&!S.end,e=S?.end,at=S?(e?'end':'
  $('res').classList.toggle('bad',!r.h&&!r.k);$('res').classList.toggle('near',!!r.k);$('rh').textContent=r.h&&r.x?`${r.g===q.a?'Exactly':'Close enough'}: +${r.b} oil, +${XPTS} pts`:r.h?`${r.w<=8?'Spot on':'Right'}: +${r.b||0} oil`:r.k?`So close! +${r.b} oil back`:`Missed: it was ${val(q.a,q)}`;
    const off=r.x?Math.abs(r.g-q.a):q.a<a?a-q.a:q.a-b;$('rf').textContent=(r.h?'':`${r.k?`It was ${val(q.a,q)}. `:''}${r.x?'You were':'Your range was'} ${q.u===''||q.u==='years'?off+(off===1?' year':' years'):fmt(off,q)}${q.u===''||q.u==='years'?'':q.u==='K'?'':un(q)} off. `)+q.f;
    $('nx').textContent=S.i===N-1?'See result':'Next question'}}
- if(!S){let A={};try{A=JSON.parse(localStorage.getItem('strijklicht-atlas')||'{}').p||{}}catch{}const al=Object.values(A).filter(v=>v?.[0]>0),du=al.filter(v=>v[1]<=now()).length;$('atN').textContent=du?`${du} to review`:al.length?`${al.length} lit`:'Maps, flags';const n=now(),d=db.days[n],cu=db.cur;$('bDay').textContent=cu&&cu.n===n?`Continue daily round: question ${cu.res.length+1} of ${N}`:d?`Today: ${d.res.filter(r=>r.h).length} of ${N} right`:`Play the daily round`;$('when').textContent=d?`Next daily round in ${wait()}`:'Seven mixed questions, one try a day';$('then').textContent=d?'Daily done? Keep going':'Done with the daily?'}
+ if(!S){let A={};try{A=JSON.parse(localStorage.getItem('strijklicht-atlas')||'{}').p||{}}catch{}const al=Object.values(A).filter(v=>v?.[0]>0),du=al.filter(v=>v[1]<=now()).length;$('atN').textContent=du?`${du} to review`:al.length?`${al.length} lit`:'Maps, flags';const n=now(),d=db.days[n],cu=db.cur;$('bDay').textContent=cu&&cu.n===n?`Continue daily round: question ${cu.res.length+1} of ${N}`:d?`Today: ${d.res.filter(r=>r.h).length} of ${N} right`:`Play the daily round`;$('when').textContent=d?`Next daily round in ${wait()}`:'Seven mixed questions, one try a day';$('then').textContent=d?'Daily done? Keep going':'Done with the daily?';invite()}
  if(e)ending();if(S)cats(false);trail();draw();
  if(fresh){if(!S&&was)enter([$('poster'),...$('start').children],40);if(p){enter([$('qc'),$('qt')],50,60);enter([$('rd'),$('trk'),$('back')],30,60)}if(e&&was!=='end')finale()}
  else if(p&&lit)enter([$('rh'),$('rf')],60,320)}
-function finale(){fanfare(S.res.filter(r=>r.h).length);enter($('end').children,70,120);enter($('end').querySelectorAll('.row'),45,320);const e=$('end').querySelector('.pts b'),z=score(S.res),t1=performance.now()+260;if(still)return;const f=t=>{if(!e.isConnected)return;const p=Math.max(0,Math.min(1,(t-t1)/900));e.textContent=Math.round(z*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};f(t1)}
-function begin(n,qs,k){if(n!=null&&db.days[n])S={n,qs:db.days[n].qs||night(n),res:db.days[n].res,i:N-1,end:true};
+function finale(){fanfare(S.res.filter(r=>r.h).length);enter($('end').children,70,120);enter($('end').querySelectorAll('.row'),45,320);const e=$('end').querySelector('.pts b,.duel b'),z=score(S.res),t1=performance.now()+260;if(still)return;const f=t=>{if(!e.isConnected)return;const p=Math.max(0,Math.min(1,(t-t1)/900));e.textContent=Math.round(z*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};f(t1)}
+function begin(n,qs,k,vs){if(n!=null&&db.days[n])S={n,qs:db.days[n].qs||night(n),res:db.days[n].res,i:N-1,end:true};
  else if(n!=null&&db.cur?.n===n){S={...db.cur,i:db.cur.res.length}}
- else S={n,qs:qs||night(n).map(live),res:[],i:0,k};
+ else{const o=vs&&okRes(db.vs?.res)?db.vs:null,res=o?.res||[];S={n,qs:qs||night(n).map(live),res,i:res.length,k,...(o?.hint?{hint:o.hint}:{})}}
+ S.vs=vs||(n!=null?unpack(db.duel['d'+n.toString(36)]?.vs):null);
  lit=false;xm=moved=false;typed='';$('go').disabled=false;c=.5;w=14;seen=seen&&'x';$('hint').hidden=hist().length>1;document.querySelectorAll('dialog[open]').forEach(d=>d.close());show()}
-const keep=()=>{db.cur={n:S.n,qs:S.qs,res:S.res,...(S.hint?{hint:S.hint}:{})}};
+const keep=()=>{const o={res:S.res,...(S.hint?{hint:S.hint}:{})};if(S.n!=null)db.cur={n:S.n,qs:S.qs,...o};else if(S.vs)db.vs={code:S.vs.code,...o}};
 // The half that stays is the same for everyone and says nothing about where in it the answer is
 function hint(){if(!canHint())return;const q=Q(S.qs[S.i]),p=(q.a-q.lo)/(q.hi-q.lo),[k,i]=S.qs[S.i],z=Math.max(0,p-.47),y=Math.min(.5,p-.03);
  const was=left();S.hint=[S.i,Math.round((z+rng(k*1009+i*7+3)()*(y-z))*100)/100];const[L,Z]=lim();if(c-w/200<L||c+w/200>Z){c=L+.25;moved=false}typed='';
- if(S.n!=null){keep();save()}notes([[660,0,.08,.07],[880,.08,.08,.07],[1175,.16,.2,.07]]);lab='';modes();draw();count(was,left(),S.res.length)}
+ if(S.n!=null||S.vs){keep();save()}notes([[660,0,.08,.07],[880,.08,.08,.07],[1175,.16,.2,.07]]);lab='';modes();draw();count(was,left(),S.res.length)}
 function fire(){if(!S||S.end||lit)return;const q=Q(S.qs[S.i]),[a,b]=range(q,c,w),v=xm?guess(q):0;const[lo,hi]=ends(q);if(xm?v==null||v<lo||v>hi:hinted()&&!moved)return;
  const h=xm?Math.abs(v-q.a)<=slack(q):q.a>=a&&q.a<=b;const near=!h&&(xm||moved)&&(xm?Math.abs(v-q.a):q.a<a?a-q.a:q.a-b)<=NEAR*(q.hi-q.lo);if(xm){c=(v-q.lo)/(q.hi-q.lo);w=1.6}
  S.res.push({s:[q.lo,q.hi],...(xm?{c,w:MIN,h,b:h?XOIL:near?MIN/2:0,x:1,g:v}:{c,w,h,b:h?bonus(w):near?Math.floor(w/2):0}),...(near?{k:1}:{}),...(hinted()?{t:HINT}:{})});db.hist.push([S.qs[S.i][0],xm?0:w,h?1:0]);
- const nth=S.res.length;if(nth===1||nth===N)window.tel?.((S.n!=null?'daily':'category')+(nth===N?'-finished':'-started')); // only the public site counts
+ const nth=S.res.length;if(nth===1||nth===N){window.tel?.((S.n!=null?'daily':S.vs?'challenge':'category')+(nth===N?'-finished':'-started'));if(nth===N&&S.n!=null&&S.vs)window.tel?.('challenge-finished')} // only the public site counts
  const id=S.qs[S.i].join('-');db.seen[id]=(db.seen[id]||0)+1;db.last[id]=Date.now();
  if(S.n!=null){if(S.res.length===N){db.days[S.n]={qs:S.qs,res:S.res,on:S.n===now()};if(db.cur?.n===S.n)db.cur=null}else keep()}
+ else if(S.vs){if(S.res.length<N)keep();else{const n=S.vs.n;db.vs=null;note(S.vs.code,{vs:S.vs.code,res:S.res});if(n===now()+1)db.days[n]={qs:S.qs,res:S.res,on:true}}} // it's already tomorrow where the friend lives
  const was=Number($('to').textContent);save();push();lit=true;t0=performance.now();mood=h?'cheer':near?'idle':'sad';chime(h||(near&&2),h&&(xm||w<=8));show();count(was,left());$('nx').focus({preventScroll:true})}
 function count(a,b,me=S.res.length){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now(),e=$('to'),f=t=>{if(S?.res.length!==me)return;const p=Math.min(1,(t-t0)/400);e.textContent=Math.round(a+(b-a)*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function next(){if(!lit||performance.now()-t0<450)return; // a double tap must not skip the answer
  lit=false;xm=false;typed='';if(S.i===N-1)S.end=true;else{S.i++;c=.5;w=Math.min(14,maxW());moved=false}show();if(!S.end)$('band').focus({preventScroll:true})}
 const streaks=()=>{const n=now(),on=i=>db.days[i]?.on;let cur=0,best=0,run=0;for(let i=on(n)?n:n-1;on(i);i--)cur++;for(let i=1;i<=n;i++){run=on(i)?run+1:0;best=Math.max(best,run)}return[cur,best]};
 const clock=()=>{const d=new Date,s=Math.max(0,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)/1000));return[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')};
-function ending(){const h=S.res.filter(r=>r.h).length,o=left(),D=Object.values(db.days).map(d=>score(d.res)),[cu,be]=streaks();
- $('end').innerHTML=`<div class="paper top"><h2>${topic().replace('round ','#')}</h2><div class="pts"><b>${score(S.res)}</b>pts</div><p>${h} of ${N} right, ${o} oil left</p><p>Rank: <strong>${RANK[h]}</strong></p>
+const versus=v=>{const p=score(S.res),sq=m=>`<p>${[...m].map(x=>`<i class="${MARK[x]}"></i>`).join('')}</p>`;return`<p><strong>${p>v.p?'You win!':p<v.p?'Your friend wins':"It's a draw"}</strong></p><div class="duel"><div class="${p>=v.p?'won':''}"><span>You</span><b>${p}</b>${sq(S.res.map(mark).join(''))}</div><div class="${p<=v.p?'won':''}"><span>Your friend</span><b>${v.p}</b>${sq(v.m)}</div></div>`};
+function ending(){const v=S.vs,daily=S.n==null&&v&&!db.days[now()],h=S.res.filter(r=>r.h).length,o=left(),D=Object.values(db.days).map(d=>score(d.res)),[cu,be]=streaks();
+ $('end').innerHTML=`<div class="paper top"><h2>${topic().replace('round ','#')}</h2>${v?versus(v):`<div class="pts"><b>${score(S.res)}</b>pts</div>`}<p>${h} of ${N} right, ${o} oil left</p><p>Rank: <strong>${RANK[h]}</strong></p>
+ <div class="send"><button class="main" id="ch">${v?'Send result back':'Challenge a friend'}</button><button id="cp">Share score</button></div>
  ${S.n!=null?`<div class="dots"></div><p><strong>${cu}-day streak</strong> Longest: ${be}</p><div class="stats" style="margin-top:12px"><div>Played<b>${D.length}</b></div><div>Best<b>${Math.max(...D)}</b></div><div>Average<b>${Math.round(D.reduce((a,b)=>a+b,0)/D.length)}</b></div></div><div class="dots"></div><p>Next round in <b id="ck">${clock()}</b></p>`:''}</div>
  ${S.n===now()&&cloud.on!==false?'<h3 class="cap">Today\'s players</h3><div class="paper board" data-w="1"></div>':''}
  <h3 class="cap">Your answers</h3><div class="paper">${S.qs.map((x,i)=>{const r=S.res[i],q=Q(x,r);return`<div class="row ${r.h?'':r.k?'near':'miss'}">${ico(r.h?'yes':'no')}<span>${q.t}</span><strong>${val(q.a,q)}<br><em>${r.h?`${r.x?'Exact ':''}+${r.b||0} oil`:r.k?`So close, +${r.b} oil`:'Missed'}${r.t?`<br>Hint −${r.t}`:''}</em></strong><div class="bar rule" role="img" aria-label="Range of ${r.w} litres, ${r.h?'right':'missed'}"><i style="left:${r.c*100-(r.x?1:r.w/2)}%;width:${r.x?2:r.w}%"></i><b style="left:${(q.a-q.lo)/(q.hi-q.lo)*100}%"></b></div></div>`}).join('')}</div>
- <div class="acts"><button class="main" id="cp">Copy result</button><button id="again">${S.n!=null?'Play a topic':`More ${CATS[S.k]}`}</button>${S.n==null?'<button id="oth">All topics</button>':''}</div>`;
+ <div class="acts"><button id="again">${daily?"Play today's daily round":S.n!=null||S.k==null?'Play a topic':`More ${CATS[S.k]}`}</button>${S.n==null&&S.k!=null&&!daily?'<button id="oth">All topics</button>':''}</div>`;
  scrollTo(0,0);paintBoards();if(S.n===now())push().then(loadScores);
- $('cp').onclick=async()=>{const t=`Lumbly, ${topic()}\n${S.res.map(r=>r.h?r.x?'🎯':'🚢':r.k?'🛟':'🌊').join('')}\n${h}/${N} right, ${score(S.res)} points, ${o} litres left\n${location.origin+location.pathname}`;
-  try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied'}catch{$('cp').textContent='Copying is blocked here'}};
- $('again').onclick=()=>S.n==null?free(S.k):pick();if($('oth'))$('oth').onclick=pick}
+ $('ch').onclick=sendRound;$('cp').onclick=sendScore;
+ $('again').onclick=()=>daily?begin(now()):S.n==null&&S.k!=null?free(S.k):pick();if($('oth'))$('oth').onclick=pick}
 // A round on one topic (k), as often as you like. Questions you have seen least come first, then those
 // seen longest ago. What the daily rounds of the next 30 days will ask is left out
 function free(k){const seen=i=>[db,...Object.values(db.far||{})].reduce((a,d)=>a+(d.seen?.[k+'-'+i]||0),0),n=now(),soon=new Set;
