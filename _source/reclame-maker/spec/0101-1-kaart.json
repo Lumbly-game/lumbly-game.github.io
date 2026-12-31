@@ -1,0 +1,58 @@
+{
+ "waarom": "Wereldkaarten houden het best vast (52-57% na 2 s). Iran en Irak haalt iedereen door elkaar.",
+ "mode": "atlas",
+ "deck": "c-w",
+ "speed": 1.06,
+ "hold": 1.7,
+ "title": "Can you name <em>all 4?</em>",
+ "hook": "Can you name all four countries?",
+ "q": [
+  {
+   "i": "c.MEX",
+   "o": [
+    "c.ESP",
+    "c.COL",
+    "c.GTM"
+   ],
+   "think": 2.6,
+   "say": "Mexico!"
+  },
+  {
+   "i": "c.THA",
+   "o": [
+    "c.VNM",
+    "c.KHM",
+    "c.MYS"
+   ],
+   "think": 2.6,
+   "say": "Thailand!"
+  },
+  {
+   "i": "c.IRQ",
+   "o": [
+    "c.IRN",
+    "c.SYR",
+    "c.JOR"
+   ],
+   "think": 2.6,
+   "say": "Not Iran. Iraq!",
+   "pick": "c.IRN"
+  },
+  {
+   "i": "c.GUY",
+   "o": [
+    "c.SUR",
+    "c.VEN",
+    "c.ECU"
+   ],
+   "think": 2.6,
+   "say": "And number four? Tell me in the comments."
+  }
+ ],
+ "end": {
+  "tag": "Learn the whole map",
+  "ask": "What was number 4?",
+  "say": "Learn the whole map, free."
+ },
+ "caption": "Iran or Iraq? 🌍 And what's number 4? 👇 Play free: lumbly-game.github.io #geography #mapquiz #worldmap #quiz #trivia"
+}

@@ -47,3 +47,15 @@ Sinds 29 december (middag) telt GoatCounter bezoeken en gestarte/afgemaakte rond
 30 en 31 december zijn helemaal voorbereid: 1230-1-duel, 1230-2-kaart, 1230-3-getal, slideshow 1230, 1231-1-kaart, 1231-2-vlag, 1231-3-getal, slideshow 1231. Dus op 29 en 30 december 's avonds NIETS nieuws maken, alleen plaatsen, cijfers bekijken en een kort overzicht sturen. Op 31 december 's avonds 1 januari maken.
 "What year is this?" is een serie: de open vraag krijgt de volgende dag het antwoord (Titanic -> maan -> Everest -> Pompeii; 1 januari begint dus met Pompeii, 79 na Chr.).
 Titels bij kaart en vlag op een regel houden, anders lopen ze over het voortgangsbalkje.
+
+## Cijfers 30 december, 21:45 (TikTok: weergaven / gem. sec / nog na 2 s / reacties)
+kaart 1229-1: 541 / 5,8 / 57% / 5. kaart 1230-2: 159 na 3 uur / 5,4 / 51% / 1. Oreo: 542 / 3,4 / 42% / 0. Titanic (scene): 542 / 3,4 / 34% / 0. duel: 456 na 9 uur / 3,2 / 29% / 0, wel de eerste keer gedeeld.
+Elke video stopt rond 540-570 weergaven. Kaart houdt duidelijk het best vast; een scene vooraf maakte de getallenvideo niet beter. Vanaf 1 januari: 2x kaart/vlag en 1x getal.
+Instagram: 0 volgers. Slideshows 0 weergaven (ook na 27 uur), Reels 97-141. Slideshows lijken zonder volgers niet verspreid te worden; aan de gebruiker voorgelegd om 18:43 weer een Reel te plaatsen. Zonder antwoord blijft de slideshow.
+Windsor geeft bij Instagram soms een time-out terwijl het plaatsen toch lukt: 4-5 minuten wachten en get_action_history bekijken.
+
+## Cijfers 31 december, 21:45
+TikTok (weergaven / gem. sec / na 2 s): duel 872 / 9,0 / 29%, meeste weergaven maar niet betrouwbaar: het gemiddelde sprong van 3,2 naar 9,0 terwijl de kijkcurve gelijk bleef, dus misschien vaak herhaald door enkelen. kaart 1230-2 458 / 5,2 / 52%. maan 456 / 3,2 / 38%. kaart Europa 206 na 10 uur / 4,5 / 54%. vlag 155 na 3 uur / 4,3 / 48%, 1 nieuwe volger.
+Instagram: Reels 97-141 (duel maar 12), alle drie slideshows 0.
+"What year is this?" werkt niet beter (3 keer rond 3,3 s, 0 reacties): voorlopig gestopt, Everest was de laatste.
+1 januari: kaart, duel met mama (test of duel echt meer bereik geeft; vak 2 = alleen TikTok), vlag, slideshow hoofdsteden. duel.js kent nu "face" voor andere kleuren van het gezichtje.

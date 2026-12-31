@@ -1,0 +1,58 @@
+{
+ "waarom": "Qatar en Bahrein lijken bijna hetzelfde, dus kijkers twijfelen en reageren.",
+ "mode": "atlas",
+ "deck": "f-w",
+ "speed": 1.06,
+ "hold": 1.7,
+ "title": "Don't get <em>fooled!</em>",
+ "hook": "Can you name all four flags?",
+ "q": [
+  {
+   "i": "f.ARG",
+   "o": [
+    "f.URY",
+    "f.HND",
+    "f.GRC"
+   ],
+   "think": 2.6,
+   "say": "Argentina!"
+  },
+  {
+   "i": "f.FIN",
+   "o": [
+    "f.SWE",
+    "f.EST",
+    "f.ISL"
+   ],
+   "think": 2.6,
+   "say": "Finland!"
+  },
+  {
+   "i": "f.QAT",
+   "o": [
+    "f.BHR",
+    "f.KWT",
+    "f.ARE"
+   ],
+   "think": 2.6,
+   "say": "Not Bahrain. Qatar!",
+   "pick": "f.BHR"
+  },
+  {
+   "i": "f.ZMB",
+   "o": [
+    "f.ZWE",
+    "f.MOZ",
+    "f.MWI"
+   ],
+   "think": 2.6,
+   "say": "And number four? Tell me in the comments."
+  }
+ ],
+ "end": {
+  "tag": "Learn all 197 flags",
+  "ask": "What was number 4?",
+  "say": "Learn all the flags, free."
+ },
+ "caption": "Qatar or Bahrain? 🚩 And what's flag number 4? 👇 Play free: lumbly-game.github.io #flagquiz #guesstheflag #geography #quiz #trivia"
+}

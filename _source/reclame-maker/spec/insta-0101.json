@@ -1,0 +1,66 @@
+{
+ "kind": "text",
+ "cover": {
+  "title": "Name the capital",
+  "size": 60,
+  "sub": "5 rounds, 5 famous traps",
+  "pair": [
+   "Sydney",
+   "Canberra"
+  ],
+  "foot": "A or B?"
+ },
+ "q": [
+  {
+   "ask": "Capital of Australia?",
+   "pair": [
+    "Sydney",
+    "Canberra"
+   ],
+   "a": 1,
+   "why": "Canberra, not Sydney"
+  },
+  {
+   "ask": "Capital of Turkey?",
+   "pair": [
+    "Ankara",
+    "Istanbul"
+   ],
+   "a": 0,
+   "why": "Ankara, not Istanbul"
+  },
+  {
+   "ask": "Capital of Canada?",
+   "pair": [
+    "Toronto",
+    "Ottawa"
+   ],
+   "a": 1,
+   "why": "Ottawa, not Toronto"
+  },
+  {
+   "ask": "Capital of Brazil?",
+   "pair": [
+    "Rio de Janeiro",
+    "Brasília"
+   ],
+   "a": 1,
+   "why": "Brasília, not Rio"
+  },
+  {
+   "ask": "Capital of Switzerland?",
+   "pair": [
+    "Bern",
+    "Zurich"
+   ],
+   "a": 0,
+   "why": "Bern, not Zurich"
+  }
+ ],
+ "end": {
+  "title": "How many did you get?",
+  "sub": "Comment your score",
+  "tag": "Learn every capital"
+ },
+ "caption": "Sydney or Canberra? 🌏 5 capitals that trick people. Comment your score 👇 Save this one and test a friend. Every capital is in the game, free, link in bio #geography #capitals #quiz #trivia #worldmap"
+}

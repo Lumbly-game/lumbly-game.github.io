@@ -1,0 +1,135 @@
+{
+ "waarom": "De eerste uitdaging kreeg de meeste weergaven; dit test of dat toeval was. Verliezen van je moeder is grappig en herkenbaar, en iedereen kent deze films.",
+ "mode": "duel",
+ "hook": "My mom got five out of seven. I said: easy.",
+ "chat": "Mom",
+ "title": "My mom got 5 of 7.<br>I said <em>easy.</em>",
+ "round": [
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   16
+  ],
+  [
+   6,
+   42
+  ],
+  [
+   6,
+   25
+  ],
+  [
+   6,
+   46
+  ],
+  [
+   6,
+   4
+  ]
+ ],
+ "friend": [
+  [
+   1984,
+   8
+  ],
+  [
+   1978,
+   10
+  ],
+  [
+   1978,
+   10
+  ],
+  [
+   1995,
+   12
+  ],
+  [
+   1936,
+   14
+  ],
+  [
+   2011,
+   10
+  ],
+  [
+   2000,
+   8
+  ]
+ ],
+ "me": [
+  [
+   1994,
+   9
+  ],
+  [
+   1979,
+   9
+  ],
+  [
+   1984,
+   8
+  ],
+  [
+   1992,
+   9
+  ],
+  [
+   1955,
+   10
+  ],
+  [
+   2012,
+   8
+  ],
+  [
+   1996,
+   6
+  ]
+ ],
+ "last": "I have 4 right.<br><em>I need this one!</em>",
+ "wrong": "It was <em>2001!</em>",
+ "lost": "I lost.",
+ "back": "Easy, huh?",
+ "q": [
+  {
+   "say": "Same seven questions."
+  },
+  {
+   "say": "When did Frozen come out?"
+  },
+  {
+   "say": "Twenty thirteen. Yes!"
+  },
+  {
+   "say": "Last one. The first Harry Potter film?"
+  },
+  {
+   "say": "Two thousand one!"
+  },
+  {
+   "say": "I lost."
+  }
+ ],
+ "end": {
+  "tag": "Challenge a friend",
+  "ask": "Who would you<br>challenge?",
+  "say": "Who would you challenge?"
+ },
+ "caption": "Never say easy to your mom 😅 Who would you challenge? Tag them 👇 Play free: lumbly-game.github.io #trivia #quiz #movies #mom #challenge",
+ "speed": 1.06,
+ "first": "Question 6 of 7<br><em>3 right so far</em>",
+ "right": "Yes! <em>2013!</em>",
+ "face": {
+  "o": "#7a4a8a",
+  "r": "#c9b8a8",
+  "t": "#2f9a7a"
+ }
+}
