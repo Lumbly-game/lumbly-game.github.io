@@ -1,0 +1,48 @@
+{
+ "waarom": "Test: drie landen in plaats van vier, even rustig maar korter, zodat meer mensen het einde halen. Zweden en Finland liggen naast elkaar en worden vaak verwisseld.",
+ "mode": "atlas",
+ "deck": "c-w",
+ "speed": 1.06,
+ "hold": 1.7,
+ "title": "Can you name <em>all 3?</em>",
+ "hook": "Can you name all three countries?",
+ "q": [
+  {
+   "i": "c.JPN",
+   "o": [
+    "c.KOR",
+    "c.PHL",
+    "c.NZL"
+   ],
+   "think": 2.6,
+   "say": "Japan!"
+  },
+  {
+   "i": "c.SWE",
+   "o": [
+    "c.FIN",
+    "c.NOR",
+    "c.DNK"
+   ],
+   "think": 2.6,
+   "say": "Not Finland. Sweden!",
+   "pick": "c.FIN"
+  },
+  {
+   "i": "c.LAO",
+   "o": [
+    "c.KHM",
+    "c.MMR",
+    "c.VNM"
+   ],
+   "think": 2.6,
+   "say": "And number three? Tell me in the comments."
+  }
+ ],
+ "end": {
+  "tag": "Learn the whole map",
+  "ask": "What was number 3?",
+  "say": "Learn the whole map, free."
+ },
+ "caption": "Sweden or Finland? 🌍 And what's number 3? 👇 Play free: lumbly-game.github.io #geography #mapquiz #worldmap #quiz #trivia"
+}

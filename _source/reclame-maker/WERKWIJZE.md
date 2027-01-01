@@ -59,3 +59,9 @@ TikTok (weergaven / gem. sec / na 2 s): duel 872 / 9,0 / 29%, meeste weergaven m
 Instagram: Reels 97-141 (duel maar 12), alle drie slideshows 0.
 "What year is this?" werkt niet beter (3 keer rond 3,3 s, 0 reacties): voorlopig gestopt, Everest was de laatste.
 1 januari: kaart, duel met mama (test of duel echt meer bereik geeft; vak 2 = alleen TikTok), vlag, slideshow hoofdsteden. duel.js kent nu "face" voor andere kleuren van het gezichtje.
+TikTok kan ook een time-out geven, zelfs met "succeeded: false" in get_action_history, terwijl de video er toch op komt (1 januari: pas na ruim 5 minuten zichtbaar). Dan 30 minuten wachten en get_data met last_1dT opvragen voordat je opnieuw plaatst.
+
+## Cijfers 1 januari, 21:45
+TikTok (weergaven / gem. sec / na 2 s): kaart Iran-Irak 190 na 9 uur / 5,2 / 65% (beste start tot nu toe). duel mama 146 na 4 uur / 3,7 / 33%. Everest 209 / 3,2 / 37%. vlag 206 / 4,3 / 48%. Europa 207 / 4,8 / 55%. Sinds 31 december stopt alles rond 200 in plaats van 450-550.
+Instagram: kaarten 125-141, getallen 38-117, duel 12, slideshows 0 (vier keer). Daarom getallen en duel in vak 2 (alleen TikTok), kaart/vlag in vak 1 en 3.
+2 januari: kaart met 3 landen (test: korter, zelfde rust), getal over je eigen lichaam (geen jaartal), vlag. Bij kaarten letten op de naamlabels: goed antwoord staat eronder, fout erboven, dus geen landen kiezen die boven elkaar liggen (Niger/Nigeria misleidt).

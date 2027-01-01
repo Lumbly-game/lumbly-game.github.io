@@ -1,0 +1,86 @@
+{
+ "kind": "text",
+ "cover": {
+  "title": "Older or newer?",
+  "size": 60,
+  "sub": "5 rounds. Which one came first?",
+  "pair": [
+   "The first iPhone",
+   "Frozen"
+  ],
+  "foot": "A or B?"
+ },
+ "q": [
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "Frozen comes out",
+    "The first iPhone"
+   ],
+   "year": [
+    2013,
+    2007
+   ],
+   "a": 1,
+   "why": "iPhone. Frozen: 2013"
+  },
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "First McDonald's opens",
+    "Snow White comes out"
+   ],
+   "year": [
+    1940,
+    1937
+   ],
+   "a": 1,
+   "why": "Disney. McDonald's: 1940"
+  },
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "Star Wars comes out",
+    "Pac-Man comes out"
+   ],
+   "year": [
+    1977,
+    1980
+   ],
+   "a": 0,
+   "why": "Star Wars. Pac-Man: 1980"
+  },
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "The Oreo",
+    "King Kong comes out"
+   ],
+   "year": [
+    1912,
+    1933
+   ],
+   "a": 0,
+   "why": "The Oreo. King Kong: 1933"
+  },
+  {
+   "ask": "Which came first?",
+   "pair": [
+    "Netflix is founded",
+    "Toy Story comes out"
+   ],
+   "year": [
+    1997,
+    1995
+   ],
+   "a": 1,
+   "why": "Toy Story. Netflix: 1997"
+  }
+ ],
+ "end": {
+  "title": "How many did you get?",
+  "sub": "Comment your score",
+  "tag": "Guess the year in the game"
+ },
+ "caption": "Snow White or the first McDonald's: which came first? 🍎🍟 5 rounds, comment your score 👇 Save this one and test a friend. More in the game, free, link in bio #trivia #quiz #movies #guesstheyear #funfacts"
+}

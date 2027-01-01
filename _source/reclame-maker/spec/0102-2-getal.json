@@ -1,0 +1,45 @@
+{
+ "waarom": "Jaartallen pakken niet (3,3 s). Dit gaat over je eigen lichaam: iedereen kan meteen raden of tellen, zonder geschiedeniskennis.",
+ "mode": "numbers",
+ "speed": 1.06,
+ "hold": 2.2,
+ "title": "Your own <em>body</em>",
+ "hook": "How many teeth do you have?",
+ "q": [
+  {
+   "c": [
+    1,
+    18
+   ],
+   "ask": "Your teeth?",
+   "guess": 31,
+   "w": 5,
+   "think": 2.6,
+   "say": "Thirty-two!"
+  },
+  {
+   "c": [
+    1,
+    1
+   ],
+   "ask": "Bones in your hand?",
+   "guess": 16,
+   "w": 5,
+   "think": 2.6,
+   "say": "No way. Twenty-seven!"
+  },
+  {
+   "c": [
+    1,
+    15
+   ],
+   "say": "And your ribs? Comment your guess."
+  }
+ ],
+ "end": {
+  "tag": "The number guessing game",
+  "ask": "What's your guess?",
+  "say": "Play it free."
+ },
+ "caption": "27 bones in one hand 🖐️ So how many ribs do you have? No counting 👇 Play free: lumbly-game.github.io #trivia #quiz #humanbody #funfacts #guessinggame"
+}
